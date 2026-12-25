@@ -6,885 +6,1116 @@
   <title>데일리 샵 랩</title>
   <meta name="description" content="데일리 샵 랩 — 골드박스에서 눈여겨볼 상품 3가지와 쇼츠·릴스 추천 상품 구매 링크">
   <style>
-:root{color-scheme:light dark;--bg:#f6f7f9;--card:#fff;--text:#17181c;--muted:#666b76;--line:#e3e5ea;--accent:#0b6bcb;--accent-text:#fff;--badge:#eef4ff;--badge-text:#1f4f9c;--hot:#fff5f0;--hot-line:#ffd4bd;--hot-badge:#d9480f;}
-@media (prefers-color-scheme:dark){:root{--bg:#141518;--card:#1d1f24;--text:#f1f2f5;--muted:#a0a5b1;--line:#2c2f36;--accent:#3a8de0;--badge:#1d2b40;--badge-text:#a9c8f5;--hot:#241b17;--hot-line:#5c3422;--hot-badge:#ff922b;}}
+:root{color-scheme:light dark;--bg:#f4f5f7;--card:#fff;--text:#16181d;--muted:#6b7280;--line:#e6e8ec;--accent:#d93b2c;--accent-text:#fff;--accent-soft:#fff1ec;--chip-bg:#f1f3f6;--chip-text:#4b5563;--badge-bg:#e8f1ff;--badge-text:#1d4ed8;--free-bg:#e7f7ec;--free-text:#157347;--hero-bg:linear-gradient(135deg,#fff4e8 0%,#ffe6dc 100%);--hero-line:#ffd2bd;--hero-tag:#c2410c;--tab-bg:#fff;--sub-on-bg:#fff1ec;--sub-on-text:#b42f22;--sub-on-line:#f0a390;--shadow:0 1px 3px rgba(16,24,40,.06),0 1px 2px rgba(16,24,40,.04);}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#181b21;--text:#f2f4f7;--muted:#98a1af;--line:#2a2f38;--accent:#ff6b57;--accent-text:#1b0d0a;--accent-soft:#2a1a16;--chip-bg:#232832;--chip-text:#b7c0cd;--badge-bg:#1b2b45;--badge-text:#9dc0ff;--free-bg:#16321f;--free-text:#7fd99c;--hero-bg:linear-gradient(135deg,#2a1c14 0%,#331a14 100%);--hero-line:#5a3222;--hero-tag:#ffa066;--tab-bg:#181b21;--sub-on-bg:#3a2118;--sub-on-text:#ffb296;--sub-on-line:#8a4a33;--shadow:0 1px 3px rgba(0,0,0,.4);}}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.5;}
-.wrap{max-width:640px;margin:0 auto;padding:16px 14px 40px;}
-header h1{font-size:22px;margin:4px 0 2px;letter-spacing:-.02em;}
-header p.sub{margin:0 0 12px;color:var(--muted);font-size:13px;}
-.disclosure{margin:0 0 12px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:12px;color:var(--muted);}
-.search-box{position:sticky;top:8px;z-index:10;margin:0 0 14px;}
-.search-box input{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font-size:14px;outline:none;box-shadow:0 2px 8px rgba(0,0,0,.05);}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.45;}
+.wrap{max-width:740px;margin:0 auto;padding:16px 14px 44px;}
+.site-head{display:flex;align-items:center;gap:10px;margin:2px 0 10px;}
+.logo{width:42px;height:42px;border-radius:13px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:22px;flex:0 0 42px;}
+.site-head h1{font-size:21px;margin:0;letter-spacing:-.02em;line-height:1.2;}
+.site-head .sub{margin:2px 0 0;color:var(--muted);font-size:12.5px;}
+.disclosure{margin:0 0 10px;padding:9px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:12px;color:var(--muted);}
+.filter{position:sticky;top:0;z-index:20;background:var(--bg);padding:6px 0 4px;margin:0 0 12px;}
+.search-box{position:relative;}
+.search-box .search-ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:14px;opacity:.6;pointer-events:none;}
+.search-box input{width:100%;padding:11px 14px 11px 36px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font-size:16px;outline:none;box-shadow:var(--shadow);-webkit-appearance:none;appearance:none;}
+.search-box input::placeholder{color:var(--muted);font-size:13.5px;}
 .search-box input:focus{border-color:var(--accent);}
-section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 6px;margin:0 0 14px;}
-section.pinned{background:var(--hot);border-color:var(--hot-line);}
-.pin-tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--hot-badge);color:#fff;margin-bottom:6px;}
-section h2{font-size:16px;margin:0 0 2px;}
-section .meta{font-size:13px;color:var(--muted);margin:0 0 10px;}
-details.acc{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 10px;overflow:hidden;}
-details.acc summary{list-style:none;cursor:pointer;padding:13px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600;font-size:15px;}
-details.acc summary::-webkit-details-marker{display:none;}
-details.acc summary .s-meta{font-size:12px;font-weight:400;color:var(--muted);}
-details.acc summary::after{content:"▾";font-size:14px;color:var(--muted);transition:transform .15s;}
-details.acc[open] summary::after{transform:rotate(180deg);}
-details.acc .acc-body{padding:0 14px 6px;border-top:1px solid var(--line);}
-ol{list-style:none;margin:0;padding:0;}
-li.item{padding:12px 0;border-top:1px solid var(--line);}
-li.item:first-child{border-top:0;}
-.item .num{display:inline-block;min-width:20px;font-weight:700;color:var(--muted);margin-right:4px;}
-.item .cat{font-size:12px;color:var(--muted);}
-.item .name{display:block;font-size:15px;font-weight:600;margin:2px 0 4px;word-break:keep-all;overflow-wrap:anywhere;}
-.item .price-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;}
-.item .price{font-size:15px;font-weight:700;}
-.badge{display:inline-block;font-size:12px;padding:1px 7px;border-radius:999px;background:var(--badge);color:var(--badge-text);}
-a.buy{display:block;text-align:center;padding:10px 12px;border-radius:10px;background:var(--accent);color:var(--accent-text);text-decoration:none;font-size:14px;font-weight:700;}
+.tabs{display:flex;gap:8px;overflow-x:auto;white-space:nowrap;padding:8px 2px 2px;margin:0 -2px;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:var(--tab-bg);color:var(--text);padding:7px 14px;border-radius:999px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit;line-height:1.2;transition:background .12s,color .12s;}
+.tab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-text);}
+.tabs.sub{padding-top:6px;}
+.tabs.sub .tab{padding:6px 12px;font-size:12.5px;font-weight:600;background:transparent;}
+.tabs.sub .tab[aria-pressed="true"]{background:var(--sub-on-bg);border-color:var(--sub-on-line);color:var(--sub-on-text);}
+.hero{background:var(--hero-bg);border:1px solid var(--hero-line);border-radius:20px;padding:14px;margin:0 0 16px;}
+.hero-head{margin:0 2px 10px;}
+.hero-tag{display:inline-block;font-size:12px;font-weight:800;color:var(--hero-tag);letter-spacing:.02em;}
+.hero-head h2{font-size:19px;margin:2px 0 0;letter-spacing:-.02em;}
+.hero-meta{margin:2px 0 0;font-size:12px;color:var(--muted);}
+.hero-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.hero-cards .card{padding:0;gap:0;overflow:hidden;display:flex;flex-direction:column;}
+.hero-cards .card:first-child{grid-column:1/-1;display:grid;grid-template-columns:120px minmax(0,1fr);}
+.hero-cards .thumb{flex:none;width:100%;height:auto;aspect-ratio:1/1;border-radius:0;border:0;border-bottom:1px solid var(--line);background:#fff;}
+.hero-cards .card:first-child .thumb{height:100%;aspect-ratio:auto;min-height:120px;border-bottom:0;border-right:1px solid var(--line);}
+.hero-cards .body{padding:10px 11px 11px;display:flex;flex-direction:column;gap:4px;flex:1;min-width:0;}
+.hero-cards .card:first-child .body{padding:12px 13px;justify-content:center;}
+.hero-cards .name{font-size:13.5px;}
+.hero-cards .card:first-child .name{font-size:16px;}
+.hero-cards .price{font-size:16px;}
+.hero-cards .card:first-child .price{font-size:19px;}
+.list-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 2px 10px;}
+.list-head h2{font-size:17px;margin:0;letter-spacing:-.01em;}
+.count{font-size:12.5px;color:var(--muted);}
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:10px;}
+.card{display:flex;gap:12px;padding:11px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);}
+.thumb{position:relative;flex:0 0 96px;width:96px;height:96px;border-radius:12px;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);}
+.thumb img{width:100%;height:100%;object-fit:contain;display:block;background:#fff;}
+.thumb .ph{display:none;font-size:36px;line-height:1;user-select:none;}
+.thumb.noimg{background:var(--chip-bg);border-style:dashed;}
+.thumb.noimg .ph,.thumb.imgerr .ph{display:block;}
+.thumb.imgerr{background:var(--chip-bg);}
+.card .body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.chips{display:flex;flex-wrap:wrap;gap:4px;align-items:center;}
+.set-label{font-size:11px;color:var(--chip-text);background:var(--chip-bg);padding:2px 8px;border-radius:999px;white-space:nowrap;}
+.rank{font-size:11px;font-weight:800;color:var(--accent-text);background:var(--accent);padding:2px 8px;border-radius:999px;white-space:nowrap;}
+.name{font-size:14.5px;font-weight:700;line-height:1.38;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere;}
+.price-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px;}
+.price{font-size:16.5px;font-weight:800;letter-spacing:-.01em;}
+.badge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--badge-bg);color:var(--badge-text);white-space:nowrap;}
+.badge.free{background:var(--free-bg);color:var(--free-text);}
+a.buy{display:block;text-align:center;padding:8px 10px;border-radius:10px;background:var(--accent);color:var(--accent-text);text-decoration:none;font-size:13px;font-weight:800;margin-top:auto;}
 a.buy:active{opacity:.85;}
-.empty-msg{display:none;text-align:center;padding:24px 12px;color:var(--muted);font-size:14px;}
-footer{font-size:12px;color:var(--muted);margin-top:20px;}
+.empty-msg{text-align:center;padding:28px 12px;color:var(--muted);font-size:14px;}
+footer{margin-top:22px;}
+footer .disclosure{margin-bottom:8px;}
+.foot-note{font-size:12px;color:var(--muted);margin:0 2px;}
+@media (min-width:640px){
+  .cards{grid-template-columns:1fr 1fr;}
+  .hero-cards{grid-template-columns:1.25fr 1fr 1fr;}
+  .hero-cards .card:first-child{grid-column:auto;display:flex;flex-direction:column;}
+  .hero-cards .card:first-child .thumb{height:auto;aspect-ratio:1/1;min-height:0;border-right:0;border-bottom:1px solid var(--line);}
+  .hero-cards .card:first-child .body{padding:10px 11px 11px;justify-content:flex-start;}
+  .hero-cards .card:first-child .name{font-size:14.5px;}
+  .hero-cards .card:first-child .price{font-size:17px;}
+}
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header>
-      <h1>데일리 샵 랩</h1>
-      <p class="sub">최신 3픽 · 쇼츠 추천 상품 빠른 구매 링크</p>
+    <header class="site-head">
+      <div class="logo" aria-hidden="true">🛍️</div>
+      <div>
+        <h1>데일리 샵 랩</h1>
+        <p class="sub">오늘의 특가 3픽 · 쇼츠 추천 상품 빠른 구매 링크</p>
+      </div>
     </header>
-    <p class="disclosure">이 페이지의 링크는 쿠팡 파트너스 활동의 일부로, 구매 시 수수료를 받을 수 있습니다.</p>
-    <div class="search-box"><input type="search" id="q" placeholder="상품명·카테고리 검색 (예: 에어팟, 전기요, 마우스)..." autocomplete="off"></div>
-    <main>
-  <section class="pinned" data-group="pinned">
-    <span class="pin-tag">🔥 최신 발행 3픽</span>
-    <h2>저녁 세트</h2>
-    <p class="meta">2026년 12월 25일 · 전자제품 특가 워치</p>
-    <ol>
-      <li class="item" data-q="가전디지털 누아트 태블릿 스마트폰 침대 자바라 거치대 9,900">
-        <span class="cat"><span class="num">1.</span>가전디지털</span>
-        <span class="name">누아트 태블릿 스마트폰 침대 자바라 거치대</span>
-        <div class="price-row">
-          <span class="price">9,900원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=2119214381&amp;itemId=3597747774&amp;vendorItemId=71583470455&amp;traceid=V0-113-850a2b31c09b3d80&amp;pt=0&amp;slot=20" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="가전디지털 apple 정품 전원 어댑터 20w usb c 22,400">
-        <span class="cat"><span class="num">2.</span>가전디지털</span>
-        <span class="name">Apple 정품 전원 어댑터 20W USB C</span>
-        <div class="price-row">
-          <span class="price">22,400원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=8554238867&amp;itemId=3892998437&amp;vendorItemId=88946948908&amp;traceid=V0-113-8928c09ffaab5c3f&amp;pt=0&amp;slot=16" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="가전디지털 신지모루 단선 방지 c타입-c타입 l자형 앵글 우븐 패브릭 100w pd 초고속 충전 케이블 5,330">
-        <span class="cat"><span class="num">3.</span>가전디지털</span>
-        <span class="name">신지모루 단선 방지 C타입-C타입 L자형 앵글 우븐 패브릭 100W PD 초고속 충전 케이블</span>
-        <div class="price-row">
-          <span class="price">5,330원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9157959912&amp;itemId=26973149470&amp;vendorItemId=93942031820&amp;traceid=V0-113-bd7c772461003895&amp;pt=0&amp;slot=19" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-    </ol>
-  </section>
-  <details class="acc" data-group="shorts">
-    <summary><span>🎬 쇼츠 추천 상품 <span class="s-meta">(23개)</span></span></summary>
-    <div class="acc-body">
-      <p class="meta" style="margin:10px 0 4px;font-size:12px;color:var(--muted)">2026년 12월 19일~ · 쇼츠·릴스에서 소개한 상품</p>
-      <ol>
-      <li class="item" data-q="12월 19일 · 쇼츠 1번 필립스 보풀제거기 9,520">
-        <span class="cat">12월 19일 · 쇼츠 1번</span>
-        <span class="name">필립스 보풀제거기</span>
-        <div class="price-row">
-          <span class="price">9,520원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/a/jBcVQfRm3g" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="12월 20일 · 릴스 2번 신지모루 오피디 25w gan 듀얼포트 pps 초고속 pd 충전기 8,980">
-        <span class="cat">12월 20일 · 릴스 2번</span>
-        <span class="name">신지모루 오피디 25W GaN 듀얼포트 PPS 초고속 PD 충전기</span>
-        <div class="price-row">
-          <span class="price">8,980원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/a/jBc0kZLly8" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="12월 20일 · 쇼츠 3번 키친아트 솔리드 전기주전자 1.5l 9,900">
-        <span class="cat">12월 20일 · 쇼츠 3번</span>
-        <span class="name">키친아트 솔리드 전기주전자 1.5L</span>
-        <div class="price-row">
-          <span class="price">9,900원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/a/jBc0oPQ0c0" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="12월 21일 · 쇼츠 4번 로지텍 무선마우스 m170 (블랙) 10,890">
-        <span class="cat">12월 21일 · 쇼츠 4번</span>
-        <span class="name">로지텍 무선마우스 M170 (블랙)</span>
-        <div class="price-row">
-          <span class="price">10,890원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/a/jBc0r1Y0Z2" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="12월 21일 · 쇼츠 5번 홈플래닛 스테인레스 디지털 백라이팅 주방저울 1kg 6,590">
-        <span class="cat">12월 21일 · 쇼츠 5번</span>
-        <span class="name">홈플래닛 스테인레스 디지털 백라이팅 주방저울 1kg</span>
-        <div class="price-row">
-          <span class="price">6,590원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/a/jBc0vbObWS" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="12월 21일 · 쇼츠 6번 글래드 프레스앤씰 매직랩 일반형 9,150">
-        <span class="cat">12월 21일 · 쇼츠 6번</span>
-        <span class="name">글래드 프레스앤씰 매직랩 일반형</span>
-        <div class="price-row">
-          <span class="price">9,150원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/a/jBc0ysh1YO" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="12월 21일 · 쇼츠 7번 에코파워탭 순동 고용량 16a 개별스위치 멀티탭 4구 csg-40415 + 안전커버 14,200">
-        <span class="cat">12월 21일 · 쇼츠 7번</span>
-        <span class="name">에코파워탭 순동 고용량 16A 개별스위치 멀티탭 4구 CSG-40415 + 안전커버</span>
-        <div class="price-row">
-          <span class="price">14,200원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/a/jBc0BKnCvd" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="12월 22일 · 쇼츠 8번 듀라셀 알카라인 aa 건전지 20개입 14,800">
-        <span class="cat">12월 22일 · 쇼츠 8번</span>
-        <span class="name">듀라셀 알카라인 AA 건전지 20개입</span>
-        <div class="price-row">
-          <span class="price">14,800원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/a/jBc0E0Xm5k" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="12월 22일 · 쇼츠 9번 코멧 홈 이염방지 세탁시트 200매 8,990">
-        <span class="cat">12월 22일 · 쇼츠 9번</span>
-        <span class="name">코멧 홈 이염방지 세탁시트 200매</span>
-        <div class="price-row">
-          <span class="price">8,990원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/a/jBc0IvOUsC" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="12월 21일 · 가전·전자 1번 앤커 사운드코어 리버티 5 프로 enc 무선 블루투스 이어폰 d1203 미드나잇 블랙 201,900">
-        <span class="cat">12월 21일 · 가전·전자 1번</span>
-        <span class="name">앤커 사운드코어 리버티 5 프로 ENC 무선 블루투스 이어폰 D1203 미드나잇 블랙</span>
-        <div class="price-row">
-          <span class="price">201,900원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/a/jEykpHaaMC" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="12월 21일 · 가전·전자 2번 앤커 사운드코어 에어로클립 2 무선 오픈형 블루투스 이어폰 d1105 237,400">
-        <span class="cat">12월 21일 · 가전·전자 2번</span>
-        <span class="name">앤커 사운드코어 에어로클립 2 무선 오픈형 블루투스 이어폰 D1105</span>
-        <div class="price-row">
-          <span class="price">237,400원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9777002588&amp;itemId=29268383803&amp;vendorItemId=96185721539&amp;traceid=V0-153-f37048702917d637&amp;requestid=20261220001658550083811945&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=6" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="12월 21일 · 가전·전자 3번 샤오미 8세대 보조배터리 22.5w 10000mah c타입 + 스토리링크 세트 22,940">
-        <span class="cat">12월 21일 · 가전·전자 3번</span>
-        <span class="name">샤오미 8세대 보조배터리 22.5W 10000mAh C타입 + 스토리링크 세트</span>
-        <div class="price-row">
-          <span class="price">22,940원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=8239130296&amp;itemId=23712157290&amp;vendorItemId=90727541157&amp;traceid=V0-153-22cb62b21f9b3bbd&amp;requestid=20261221090420474108266213&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=9" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="12월 21일 · 가전·전자 4번 apple 2026 에어팟 5 액티브 노이즈 캔슬링 블루투스 이어폰 189,050">
-        <span class="cat">12월 21일 · 가전·전자 4번</span>
-        <span class="name">Apple 2026 에어팟 5 액티브 노이즈 캔슬링 블루투스 이어폰</span>
-        <div class="price-row">
-          <span class="price">189,050원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9729244277&amp;itemId=29114723176&amp;vendorItemId=96039310973&amp;traceid=V0-113-54f5c5f3513f8e8d&amp;pt=0&amp;slot=1" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="12월 21일 · 가전·전자 5번 앱코 fhd 하이퍼뷰 120 ips hdr 27인치 모니터, hv-27f120(무결점), 68.58cm 125,000">
-        <span class="cat">12월 21일 · 가전·전자 5번</span>
-        <span class="name">앱코 FHD 하이퍼뷰 120 IPS HDR 27인치 모니터, HV-27F120(무결점), 68.58cm</span>
-        <div class="price-row">
-          <span class="price">125,000원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9328589526&amp;itemId=27655138421&amp;vendorItemId=95556599694&amp;traceid=V0-153-9a5fbdba1c5daa0f&amp;requestid=20261221090433167030745278&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=4" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="12월 21일 · 가전·전자 6번 로지텍 g102ic 2세대 lightsync 게이밍 유선마우스 23,100">
-        <span class="cat">12월 21일 · 가전·전자 6번</span>
-        <span class="name">로지텍 G102IC 2세대 LIGHTSYNC 게이밍 유선마우스</span>
-        <div class="price-row">
-          <span class="price">23,100원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=6011227725&amp;itemId=19848126302&amp;vendorItemId=70778258892&amp;traceid=V0-113-38d0e1f44bf0cf88&amp;pt=0&amp;slot=3" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="12월 21일 · 가전·전자 7번 쿠쿠 전자레인지 다이얼식 20l 61,180">
-        <span class="cat">12월 21일 · 가전·전자 7번</span>
-        <span class="name">쿠쿠 전자레인지 다이얼식 20L</span>
-        <div class="price-row">
-          <span class="price">61,180원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=6784715012&amp;itemId=15967393537&amp;vendorItemId=5493101444&amp;traceid=V0-113-70e181a43b411328&amp;pt=0&amp;slot=7" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="12월 21일 · 가전·전자 8번 브리타 정수기 필터 막스트라 프로 퓨어 퍼포먼스 3p 21,530">
-        <span class="cat">12월 21일 · 가전·전자 8번</span>
-        <span class="name">브리타 정수기 필터 막스트라 프로 퓨어 퍼포먼스 3p</span>
-        <div class="price-row">
-          <span class="price">21,530원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9682171979&amp;itemId=23756832465&amp;vendorItemId=90781295338&amp;traceid=V0-113-cf60c26154a52b84&amp;pt=0&amp;slot=5" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="12월 21일 · 가전·전자 9번 유닉스 세라믹 판고데기 22,410">
-        <span class="cat">12월 21일 · 가전·전자 9번</span>
-        <span class="name">유닉스 세라믹 판고데기</span>
-        <div class="price-row">
-          <span class="price">22,410원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=8729115745&amp;itemId=25361584612&amp;vendorItemId=3089081003&amp;traceid=V0-113-c054456fc302c5b1&amp;pt=0&amp;slot=14" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="12월 21일 · 가전·전자 10번 맥스틸 25w gan 2포트 pd pps 초고속 충전기 c타입 usb 멀티 어댑터 4,900">
-        <span class="cat">12월 21일 · 가전·전자 10번</span>
-        <span class="name">맥스틸 25W GaN 2포트 PD PPS 초고속 충전기 C타입 USB 멀티 어댑터</span>
-        <div class="price-row">
-          <span class="price">4,900원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9506325370&amp;itemId=28325572495&amp;vendorItemId=95375952128&amp;traceid=V0-113-cb89503691f99db1&amp;pt=0&amp;slot=4" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="12월 21일 · 겨울 계절가전 1번 쿠쿠 아이편한 스텐 초음파 가습기 큐브 4l, 노블 화이트, ch-ls401fw 118,000">
-        <span class="cat">12월 21일 · 겨울 계절가전 1번</span>
-        <span class="name">쿠쿠 아이편한 스텐 초음파 가습기 큐브 4L, 노블 화이트, CH-LS401FW</span>
-        <div class="price-row">
-          <span class="price">118,000원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9239378817&amp;itemId=27319571357&amp;traceid=V0-183-cd1b095e4f371890" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="12월 21일 · 겨울 계절가전 2번 미로 세척이지 클래식 uv살균 초음파식 가습기 miro-mh3000 4.5l 99,900">
-        <span class="cat">12월 21일 · 겨울 계절가전 2번</span>
-        <span class="name">미로 세척이지 클래식 UV살균 초음파식 가습기 miro-MH3000 4.5L</span>
-        <div class="price-row">
-          <span class="price">99,900원</span>
-          <span class="badge">무료배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9744203696&amp;itemId=29168572611&amp;traceid=V0-183-c980c311a43e4348" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="12월 21일 · 겨울 계절가전 3번 샤오미 가습기2 라이트 4l, mjjsq06dy, 화이트 47,500">
-        <span class="cat">12월 21일 · 겨울 계절가전 3번</span>
-        <span class="name">샤오미 가습기2 라이트 4L, MJJSQ06DY, 화이트</span>
-        <div class="price-row">
-          <span class="price">47,500원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=8616414329&amp;itemId=24995266564&amp;traceid=V0-183-d4110fadc31cc174" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="12월 21일 · 겨울 계절가전 4번 홈플래닛 컴팩트 저소음 제습기, t8 32,740">
-        <span class="cat">12월 21일 · 겨울 계절가전 4번</span>
-        <span class="name">홈플래닛 컴팩트 저소음 제습기, T8</span>
-        <div class="price-row">
-          <span class="price">32,740원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=8790288336&amp;itemId=25584209748&amp;traceid=V0-183-dcea16430264ff18" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      </ol>
+    <p class="disclosure" role="note">이 페이지의 링크는 쿠팡 파트너스 활동의 일부로, 구매 시 수수료를 받을 수 있습니다.</p>
+    <div class="filter" id="filter">
+      <div class="search-box">
+        <span class="search-ico" aria-hidden="true">🔍</span>
+        <input type="search" id="q" placeholder="상품명·브랜드·카테고리·세트 검색 (예: 에어팟, 가습기, 12월 25일)" autocomplete="off" aria-label="상품 검색">
+      </div>
+      <nav class="tabs" id="topTabs" aria-label="상위 카테고리">
+      <button type="button" class="tab" data-top="all" aria-pressed="true">전체</button>
+      <button type="button" class="tab" data-top="tech" aria-pressed="false">가전·디지털</button>
+      <button type="button" class="tab" data-top="life" aria-pressed="false">생활·주방</button>
+      <button type="button" class="tab" data-top="food" aria-pressed="false">식품</button>
+      <button type="button" class="tab" data-top="beauty" aria-pressed="false">뷰티</button>
+      </nav>
+      <nav class="tabs sub" id="subTabs" aria-label="세부 카테고리" hidden></nav>
     </div>
-  </details>
-  <details class="acc" data-group="archive">
-    <summary><span>2026년 12월 25일 · 점심 세트 <span class="s-meta"> · 식품·주방</span></span></summary>
-    <div class="acc-body">
-      <ol>
-      <li class="item" data-q="로켓프레시 곰곰 촉촉 반숙란 (냉장) 10,980">
-        <span class="cat"><span class="num">1.</span>로켓프레시</span>
-        <span class="name">곰곰 촉촉 반숙란 (냉장)</span>
-        <div class="price-row">
-          <span class="price">10,980원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=1194639177&amp;itemId=2177439743&amp;vendorItemId=70175514691&amp;traceid=V0-143-597e3f51b07d091b&amp;pt=0&amp;slot=2" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="식품 분센 시오페 슈퍼 점보 시오콘부 12,300">
-        <span class="cat"><span class="num">2.</span>식품</span>
-        <span class="name">분센 시오페 슈퍼 점보 시오콘부</span>
-        <div class="price-row">
-          <span class="price">12,300원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9715393352&amp;itemId=29041549496&amp;vendorItemId=95968688415&amp;traceid=V0-143-c1f4ed8924f610db&amp;pt=0&amp;slot=10" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="로켓프레시 곰곰 김치볶음밥 (냉동) 11,090">
-        <span class="cat"><span class="num">3.</span>로켓프레시</span>
-        <span class="name">곰곰 김치볶음밥 (냉동)</span>
-        <div class="price-row">
-          <span class="price">11,090원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=185917305&amp;itemId=531676761&amp;vendorItemId=5016417157&amp;traceid=V0-143-dd0eeef1c9519f2f&amp;pt=0&amp;slot=5" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      </ol>
+  <section class="hero" id="hero" aria-labelledby="heroTitle">
+    <div class="hero-head">
+      <span class="hero-tag">🔥 오늘의 특가</span>
+      <h2 id="heroTitle">12월 25일 · 저녁 세트</h2>
+      <p class="hero-meta">2026년 12월 25일 · 전자제품 특가 워치 · 최신 발행 3픽</p>
     </div>
-  </details>
-  <details class="acc" data-group="archive">
-    <summary><span>2026년 12월 25일 · 아침 세트 <span class="s-meta"> · 생활용품·생필품</span></span></summary>
-    <div class="acc-body">
-      <ol>
-      <li class="item" data-q="생활용품 충성 포켓용 핫팩 대형 160g 16,500">
-        <span class="cat"><span class="num">1.</span>생활용품</span>
-        <span class="name">충성 포켓용 핫팩 대형 160g</span>
-        <div class="price-row">
-          <span class="price">16,500원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9831242547&amp;itemId=29589282375&amp;vendorItemId=3414447349&amp;traceid=V0-143-ee5a0495bc3b8283&amp;pt=0&amp;slot=1" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="뷰티 미쟝센 컬링 에센스 2x 볼륨 컬 크림 10,910">
-        <span class="cat"><span class="num">2.</span>뷰티</span>
-        <span class="name">미쟝센 컬링 에센스 2X 볼륨 컬 크림</span>
-        <div class="price-row">
-          <span class="price">10,910원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=6550908547&amp;itemId=15328967019&amp;vendorItemId=84656621050&amp;traceid=V0-143-9af17f813ab7d03e&amp;pt=0&amp;slot=4" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="출산/유아 리벤스 시그니처 블랙라벨 아기 물티슈 엠보싱 캡형 11,210">
-        <span class="cat"><span class="num">3.</span>출산/유아</span>
-        <span class="name">리벤스 시그니처 블랙라벨 아기 물티슈 엠보싱 캡형</span>
-        <div class="price-row">
-          <span class="price">11,210원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=8685879220&amp;itemId=25215120492&amp;vendorItemId=92211592879&amp;traceid=V0-143-4b61bf2cf17797f7&amp;pt=0&amp;slot=6" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      </ol>
+    <ul class="hero-cards">
+<li class="card hero-card" data-top="tech" data-sub="mobile" data-q="누아트 태블릿 스마트폰 침대 자바라 거치대 누아트 가전디지털 가전디지털 가전·디지털 pc·모바일 12월 25일 · 저녁 세트 전자제품 특가 워치 9,900 로켓배송">
+  <div class="thumb"><img src="https://image11.coupangcdn.com/image/retail/images/872400531236710-87097b49-8d46-47c2-a845-a49568d8f20c.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">📱</span></div>
+  <div class="body">
+    <div class="chips"><span class="rank">1번 픽</span><span class="set-label">12월 25일 · 저녁 세트</span></div>
+    <h3 class="name">누아트 태블릿 스마트폰 침대 자바라 거치대</h3>
+    <div class="price-row">
+      <span class="price">9,900원</span>
+      <span class="badge">로켓배송</span>
     </div>
-  </details>
-  <details class="acc" data-group="archive">
-    <summary><span>2026년 12월 24일 · 저녁 세트 <span class="s-meta"> · 전자제품 특가 워치</span></span></summary>
-    <div class="acc-body">
-      <ol>
-      <li class="item" data-q="가전디지털 apple 애플펜슬 프로 168,210">
-        <span class="cat"><span class="num">1.</span>가전디지털</span>
-        <span class="name">Apple 애플펜슬 프로</span>
-        <div class="price-row">
-          <span class="price">168,210원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=8106270209&amp;itemId=22947179438&amp;vendorItemId=89981484435&amp;traceid=V0-113-ba85b1c9289d1f3f&amp;pt=0&amp;slot=17" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="가전디지털 아이리버 25w 2포트 초고속 가정용 충전기 + ctoc 케이블 세트 8,800">
-        <span class="cat"><span class="num">2.</span>가전디지털</span>
-        <span class="name">아이리버 25W 2포트 초고속 가정용 충전기 + CtoC 케이블 세트</span>
-        <div class="price-row">
-          <span class="price">8,800원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=8939019740&amp;itemId=26138373322&amp;vendorItemId=93118512226&amp;traceid=V0-113-fd1e07a2d9481cd8&amp;pt=0&amp;slot=9" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="가전디지털 디에스가추몰 충전식 무선 멀티 핸디 청소기 강력 흡입 초경량 진공청소기 16,690">
-        <span class="cat"><span class="num">3.</span>가전디지털</span>
-        <span class="name">디에스가추몰 충전식 무선 멀티 핸디 청소기 강력 흡입 초경량 진공청소기</span>
-        <div class="price-row">
-          <span class="price">16,690원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9427713974&amp;itemId=28026946675&amp;vendorItemId=96334054374&amp;traceid=V0-113-9f4d45253e4894f3&amp;pt=0&amp;slot=18" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      </ol>
-    </div>
-  </details>
-  <details class="acc" data-group="archive">
-    <summary><span>2026년 12월 24일 · 점심 세트 <span class="s-meta"> · 식품·주방</span></span></summary>
-    <div class="acc-body">
-      <ol>
-      <li class="item" data-q="로켓프레시 하림 닭볶음탕용 (냉장) 7,270">
-        <span class="cat"><span class="num">1.</span>로켓프레시</span>
-        <span class="name">하림 닭볶음탕용 (냉장)</span>
-        <div class="price-row">
-          <span class="price">7,270원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=1628662667&amp;itemId=2778352026&amp;vendorItemId=70768128146&amp;traceid=V0-143-468483cfb7c4b1f9&amp;pt=0&amp;slot=2" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="식품 코카콜라 오리지널 9,460">
-        <span class="cat"><span class="num">2.</span>식품</span>
-        <span class="name">코카콜라 오리지널</span>
-        <div class="price-row">
-          <span class="price">9,460원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=8114968257&amp;itemId=26429156280&amp;vendorItemId=95726522557&amp;traceid=V0-143-8366823466797979&amp;pt=0&amp;slot=4" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="로켓프레시 곰곰 백명란젓갈 13,390">
-        <span class="cat"><span class="num">3.</span>로켓프레시</span>
-        <span class="name">곰곰 백명란젓갈</span>
-        <div class="price-row">
-          <span class="price">13,390원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=7297193823&amp;itemId=6506392990&amp;vendorItemId=73800690048&amp;traceid=V0-143-baeac2c6df4f74e6&amp;pt=0&amp;slot=5" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      </ol>
-    </div>
-  </details>
-  <details class="acc" data-group="archive">
-    <summary><span>2026년 12월 24일 · 아침 세트 <span class="s-meta"> · 생활용품·생필품</span></span></summary>
-    <div class="acc-body">
-      <ol>
-      <li class="item" data-q="생활용품 코멧 순백 3겹 라벤더 바닐라 롤화장지 21,770">
-        <span class="cat"><span class="num">1.</span>생활용품</span>
-        <span class="name">코멧 순백 3겹 라벤더 바닐라 롤화장지</span>
-        <div class="price-row">
-          <span class="price">21,770원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=261192458&amp;itemId=7633145557&amp;vendorItemId=74924265429&amp;traceid=V0-143-5875e3f7a89a609b&amp;pt=0&amp;slot=1" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="뷰티 미쟝센 퍼펙트 오리지널 헤어 세럼 16,270">
-        <span class="cat"><span class="num">2.</span>뷰티</span>
-        <span class="name">미쟝센 퍼펙트 오리지널 헤어 세럼</span>
-        <div class="price-row">
-          <span class="price">16,270원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=7650005374&amp;itemId=18342839342&amp;vendorItemId=85487017269&amp;traceid=V0-143-e2ee9b7f11887fc6&amp;pt=0&amp;slot=7" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="가구/홈인테리어 코코도르 시그니처 디퓨저 22,130">
-        <span class="cat"><span class="num">3.</span>가구/홈인테리어</span>
-        <span class="name">코코도르 시그니처 디퓨저</span>
-        <div class="price-row">
-          <span class="price">22,130원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=7154449918&amp;itemId=17506291410&amp;vendorItemId=70512980783&amp;traceid=V0-143-82b69182b9f6a844&amp;pt=0&amp;slot=13" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      </ol>
-    </div>
-  </details>
-  <details class="acc" data-group="archive">
-    <summary><span>2026년 12월 23일 · 저녁 세트 <span class="s-meta"> · 전자제품 특가 워치</span></span></summary>
-    <div class="acc-body">
-      <ol>
-      <li class="item" data-q="가전디지털 apple usb-c 커넥터 earpods 27,720">
-        <span class="cat"><span class="num">1.</span>가전디지털</span>
-        <span class="name">Apple USB-C 커넥터 EarPods</span>
-        <div class="price-row">
-          <span class="price">27,720원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=8300107736&amp;itemId=25246423475&amp;vendorItemId=90965273088&amp;traceid=V0-113-6d3bd893a0f3e865&amp;pt=0&amp;slot=1" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="가전디지털 팬톤 pd 22.5w 고속충전 대용량 케이블 일체형 보조배터리 10000mah 18,900">
-        <span class="cat"><span class="num">2.</span>가전디지털</span>
-        <span class="name">팬톤 PD 22.5W 고속충전 대용량 케이블 일체형 보조배터리 10000mAh</span>
-        <div class="price-row">
-          <span class="price">18,900원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=7925483056&amp;itemId=21787007376&amp;vendorItemId=88835705816&amp;traceid=V0-113-f89728f61fd6871b&amp;pt=0&amp;slot=5" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="가전디지털 셀루미 메가 스틱 올인원 스마트폰 셀카봉 삼각대 171.7cm 12,900">
-        <span class="cat"><span class="num">3.</span>가전디지털</span>
-        <span class="name">셀루미 메가 스틱 올인원 스마트폰 셀카봉 삼각대 171.7cm</span>
-        <div class="price-row">
-          <span class="price">12,900원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=8915242678&amp;itemId=26046876968&amp;vendorItemId=93028357799&amp;traceid=V0-113-32aa3336abf6cce1&amp;pt=0&amp;slot=16" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      </ol>
-    </div>
-  </details>
-  <details class="acc" data-group="archive">
-    <summary><span>2026년 12월 23일 · 점심 세트 <span class="s-meta"> · 식품·주방</span></span></summary>
-    <div class="acc-body">
-      <ol>
-      <li class="item" data-q="식품 kitkat f1 초콜릿 3p 11,940">
-        <span class="cat"><span class="num">1.</span>식품</span>
-        <span class="name">KitKat F1 초콜릿 3p</span>
-        <div class="price-row">
-          <span class="price">11,940원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9769483950&amp;itemId=29259366970&amp;vendorItemId=96177250419&amp;traceid=V0-143-2ff24150a044c8b5&amp;pt=0&amp;slot=1" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="로켓프레시 스윗토 스테비아 대추방울토마토 7,660">
-        <span class="cat"><span class="num">2.</span>로켓프레시</span>
-        <span class="name">스윗토 스테비아 대추방울토마토</span>
-        <div class="price-row">
-          <span class="price">7,660원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=4744789493&amp;itemId=6032995407&amp;vendorItemId=73330579108&amp;traceid=V0-143-2195a851bf0297b4&amp;pt=0&amp;slot=5" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="주방용품 스카치브라이트 베이직 제로 스크래치 스펀지 수세미 10,100">
-        <span class="cat"><span class="num">3.</span>주방용품</span>
-        <span class="name">스카치브라이트 베이직 제로 스크래치 스펀지 수세미</span>
-        <div class="price-row">
-          <span class="price">10,100원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=2140167813&amp;itemId=3634663228&amp;vendorItemId=71620215807&amp;traceid=V0-143-40431b1b2f9f1a99&amp;pt=0&amp;slot=18" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      </ol>
-    </div>
-  </details>
-  <details class="acc" data-group="archive">
-    <summary><span>2026년 12월 23일 · 아침 세트 <span class="s-meta"> · 생활용품·생필품</span></span></summary>
-    <div class="acc-body">
-      <ol>
-      <li class="item" data-q="뷰티 센카 퍼펙트 휩 프레시 클렌징 폼 17,900">
-        <span class="cat"><span class="num">1.</span>뷰티</span>
-        <span class="name">센카 퍼펙트 휩 프레시 클렌징 폼</span>
-        <div class="price-row">
-          <span class="price">17,900원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=8610798007&amp;itemId=19459667881&amp;vendorItemId=85656229794&amp;traceid=V0-143-fbbe9c521bb3d5ed&amp;pt=0&amp;slot=2" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="반려/애완용품 탐사 실속형 배변패드 8,990">
-        <span class="cat"><span class="num">2.</span>반려/애완용품</span>
-        <span class="name">탐사 실속형 배변패드</span>
-        <div class="price-row">
-          <span class="price">8,990원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=7299719601&amp;itemId=19587968745&amp;vendorItemId=86695373701&amp;traceid=V0-143-a654f2eb1a75f0f5&amp;pt=0&amp;slot=3" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="생활용품 코멧 뽑아쓰는 분리수거 배접 비닐봉투 12,690">
-        <span class="cat"><span class="num">3.</span>생활용품</span>
-        <span class="name">코멧 뽑아쓰는 분리수거 배접 비닐봉투</span>
-        <div class="price-row">
-          <span class="price">12,690원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=8350616562&amp;itemId=26240697425&amp;vendorItemId=93219373249&amp;traceid=V0-143-1bceaf9322725bf6&amp;pt=0&amp;slot=4" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      </ol>
-    </div>
-  </details>
-  <details class="acc" data-group="archive">
-    <summary><span>2026년 12월 22일 · 저녁 세트 <span class="s-meta"> · 전자제품 특가 워치</span></span></summary>
-    <div class="acc-body">
-      <ol>
-      <li class="item" data-q="가전디지털 apple 2026 애플워치 se3 알루미늄 케이스 318,990">
-        <span class="cat"><span class="num">1.</span>가전디지털</span>
-        <span class="name">Apple 2026 애플워치 SE3 알루미늄 케이스</span>
-        <div class="price-row">
-          <span class="price">318,990원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9729220370&amp;itemId=29114651316&amp;vendorItemId=96039240834&amp;traceid=V0-113-497ed9b2b1e9d36e&amp;pt=0&amp;slot=61" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="가전디지털 쿠쿠 전자레인지 다이얼식 20l 58,900">
-        <span class="cat"><span class="num">2.</span>가전디지털</span>
-        <span class="name">쿠쿠 전자레인지 다이얼식 20L</span>
-        <div class="price-row">
-          <span class="price">58,900원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=6784715012&amp;itemId=15967393537&amp;vendorItemId=5493101444&amp;traceid=V0-113-70e181a43b411328&amp;pt=0&amp;slot=6" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="가전디지털 홈플래닛 초음파 가습기 4l 23,690">
-        <span class="cat"><span class="num">3.</span>가전디지털</span>
-        <span class="name">홈플래닛 초음파 가습기 4L</span>
-        <div class="price-row">
-          <span class="price">23,690원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=324788226&amp;itemId=3801974770&amp;vendorItemId=86953840553&amp;traceid=V0-113-3edcd694e7edecd4&amp;pt=0&amp;slot=28" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      </ol>
-    </div>
-  </details>
-  <details class="acc" data-group="archive">
-    <summary><span>2026년 12월 22일 · 점심 세트 <span class="s-meta"> · 식품·주방</span></span></summary>
-    <div class="acc-body">
-      <ol>
-      <li class="item" data-q="식품 코카콜라 오리지널 무라벨 22,880">
-        <span class="cat"><span class="num">1.</span>식품</span>
-        <span class="name">코카콜라 오리지널 무라벨</span>
-        <div class="price-row">
-          <span class="price">22,880원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=7310929139&amp;itemId=25822417217&amp;vendorItemId=88377301380&amp;traceid=V0-143-3a54baae134bf519&amp;pt=0&amp;slot=3" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="로켓프레시 [로켓프레시] dole 칠레산 right now 바로먹는 후숙 아보카도 11,000">
-        <span class="cat"><span class="num">2.</span>로켓프레시</span>
-        <span class="name">[로켓프레시] Dole 칠레산 Right Now 바로먹는 후숙 아보카도</span>
-        <div class="price-row">
-          <span class="price">11,000원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9238439802&amp;itemId=27316271505&amp;vendorItemId=94282700246&amp;traceid=V0-143-e55141a1406655a0&amp;pt=0&amp;slot=5" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="식품 곰곰 광천 도시락김 10,780">
-        <span class="cat"><span class="num">3.</span>식품</span>
-        <span class="name">곰곰 광천 도시락김</span>
-        <div class="price-row">
-          <span class="price">10,780원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=266254917&amp;itemId=834542714&amp;vendorItemId=5124578637&amp;traceid=V0-143-7eba649f055d7e5d&amp;pt=0&amp;slot=4" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      </ol>
-    </div>
-  </details>
-  <details class="acc" data-group="archive">
-    <summary><span>2026년 12월 22일 · 아침 세트 <span class="s-meta"> · 생활용품·생필품</span></span></summary>
-    <div class="acc-body">
-      <ol>
-      <li class="item" data-q="출산/유아 bebeen 120 유아물티슈 캡형 11,600">
-        <span class="cat"><span class="num">1.</span>출산/유아</span>
-        <span class="name">Bebeen 120 유아물티슈 캡형</span>
-        <div class="price-row">
-          <span class="price">11,600원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=8548508229&amp;itemId=21436080703&amp;vendorItemId=84095676789&amp;traceid=V0-143-ff37ad35591c9c7c&amp;pt=0&amp;slot=1" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="생활용품 듀라셀 알카라인 aa 건전지 14,900">
-        <span class="cat"><span class="num">2.</span>생활용품</span>
-        <span class="name">듀라셀 알카라인 AA 건전지</span>
-        <div class="price-row">
-          <span class="price">14,900원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=130164876&amp;itemId=21326386046&amp;vendorItemId=4949572331&amp;traceid=V0-143-f0e7e0b4d5b695e9&amp;pt=0&amp;slot=2" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="뷰티 아이깨끗해 핸드워시 순 파우더향 리필용 19,900">
-        <span class="cat"><span class="num">3.</span>뷰티</span>
-        <span class="name">아이깨끗해 핸드워시 순 파우더향 리필용</span>
-        <div class="price-row">
-          <span class="price">19,900원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=8802041287&amp;itemId=24297078811&amp;vendorItemId=87019740729&amp;traceid=V0-143-b6eb26fb5939f113&amp;pt=0&amp;slot=6" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      </ol>
-    </div>
-  </details>
-  <details class="acc" data-group="archive">
-    <summary><span>2026년 12월 21일 · 저녁 세트 <span class="s-meta"> · 전자제품 특가 워치</span></span></summary>
-    <div class="acc-body">
-      <ol>
-      <li class="item" data-q="가전디지털 apple 2025 에어팟 프로 3 usb-c 블루투스 이어폰 319,000">
-        <span class="cat"><span class="num">1.</span>가전디지털</span>
-        <span class="name">Apple 2025 에어팟 프로 3 USB-C 블루투스 이어폰</span>
-        <div class="price-row">
-          <span class="price">319,000원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9024163013&amp;itemId=26462308675&amp;vendorItemId=93437588392&amp;traceid=V0-113-848acafd9e852dbc&amp;pt=0&amp;slot=1" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="가전디지털 신지모루 c to c pd 고속충전 케이블 60w 6,900">
-        <span class="cat"><span class="num">2.</span>가전디지털</span>
-        <span class="name">신지모루 C to C PD 고속충전 케이블 60W</span>
-        <div class="price-row">
-          <span class="price">6,900원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9344838202&amp;itemId=13761827932&amp;vendorItemId=81012487257&amp;traceid=V0-113-0a9564caf484529f&amp;pt=0&amp;slot=3" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="가전디지털 hanilmedical 탄소열선 고급 전기요 hl-d205(25) 27,900">
-        <span class="cat"><span class="num">3.</span>가전디지털</span>
-        <span class="name">HanilMedical 탄소열선 고급 전기요 HL-D205(25)</span>
-        <div class="price-row">
-          <span class="price">27,900원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9150828084&amp;itemId=23742803694&amp;vendorItemId=70964612078&amp;traceid=V0-113-f97adfce32a80899&amp;pt=0&amp;slot=4" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      </ol>
-    </div>
-  </details>
-  <details class="acc" data-group="archive">
-    <summary><span>2026년 12월 21일 · 점심 세트 <span class="s-meta"> · 식품·주방</span></span></summary>
-    <div class="acc-body">
-      <ol>
-      <li class="item" data-q="식품 하이뮨 프로틴 밸런스 액티브 오리지널 28,000">
-        <span class="cat"><span class="num">1.</span>식품</span>
-        <span class="name">하이뮨 프로틴 밸런스 액티브 오리지널</span>
-        <div class="price-row">
-          <span class="price">28,000원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=6979534638&amp;itemId=15078790606&amp;vendorItemId=82300980388&amp;traceid=V0-143-fcc756c5ba033147&amp;pt=0&amp;slot=2" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="로켓프레시 곰곰 촉촉 반숙란 (냉장) 8,850">
-        <span class="cat"><span class="num">2.</span>로켓프레시</span>
-        <span class="name">곰곰 촉촉 반숙란 (냉장)</span>
-        <div class="price-row">
-          <span class="price">8,850원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=1194639177&amp;itemId=2177439168&amp;vendorItemId=70175514685&amp;traceid=V0-143-597e3f51b07d091b&amp;pt=0&amp;slot=5" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="주방용품 탐사 해달별 종이컵 185ml 21,890">
-        <span class="cat"><span class="num">3.</span>주방용품</span>
-        <span class="name">탐사 해달별 종이컵 185ml</span>
-        <div class="price-row">
-          <span class="price">21,890원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=320322651&amp;itemId=1094726805&amp;vendorItemId=5613506031&amp;traceid=V0-143-645283cb0765d8ed&amp;pt=0&amp;slot=9" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      </ol>
-    </div>
-  </details>
-  <details class="acc" data-group="archive">
-    <summary><span>2026년 12월 21일 · 아침 세트 <span class="s-meta"> · 생활용품·생필품</span></span></summary>
-    <div class="acc-body">
-      <ol>
-      <li class="item" data-q="뷰티 세타필 모이스춰라이징 크림 17,450">
-        <span class="cat"><span class="num">1.</span>뷰티</span>
-        <span class="name">세타필 모이스춰라이징 크림</span>
-        <div class="price-row">
-          <span class="price">17,450원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9303936790&amp;itemId=14017346930&amp;vendorItemId=80519514869&amp;traceid=V0-143-5ab312a2120cbdec&amp;pt=0&amp;slot=1" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="가구/홈인테리어 보몽드 극세사 뉴쏘울 누빔패드 17,900">
-        <span class="cat"><span class="num">2.</span>가구/홈인테리어</span>
-        <span class="name">보몽드 극세사 뉴쏘울 누빔패드</span>
-        <div class="price-row">
-          <span class="price">17,900원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=126289261&amp;itemId=24263119928&amp;vendorItemId=91279813131&amp;traceid=V0-143-76b4a3a51215e1a6&amp;pt=0&amp;slot=3" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="생활용품 코멧 코지 파우더 도톰한 3겹 천연펄프 화장지 10,730">
-        <span class="cat"><span class="num">3.</span>생활용품</span>
-        <span class="name">코멧 코지 파우더 도톰한 3겹 천연펄프 화장지</span>
-        <div class="price-row">
-          <span class="price">10,730원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=8056327270&amp;itemId=22700116361&amp;vendorItemId=89735745925&amp;traceid=V0-143-b6521565dc9511da&amp;pt=0&amp;slot=4" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      </ol>
-    </div>
-  </details>
-  <details class="acc" data-group="archive">
-    <summary><span>2026년 12월 20일 · 저녁 세트 <span class="s-meta"> · 전자제품 특가 워치 · 이어폰 편</span></span></summary>
-    <div class="acc-body">
-      <ol>
-      <li class="item" data-q="가전디지털 앤커 사운드코어 에어로클립 2 무선 오픈형 블루투스 이어폰 d1105 237,400">
-        <span class="cat"><span class="num">1.</span>가전디지털</span>
-        <span class="name">앤커 사운드코어 에어로클립 2 무선 오픈형 블루투스 이어폰 D1105</span>
-        <div class="price-row">
-          <span class="price">237,400원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9777002588&amp;itemId=29268383803&amp;vendorItemId=96185721539&amp;traceid=V0-153-f37048702917d637&amp;requestid=20261220001658550083811945&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=6" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="가전디지털 앤커 사운드코어 리버티 버즈 2 무선 블루투스 이어폰 d1206, 블랙, d1206 199,900">
-        <span class="cat"><span class="num">2.</span>가전디지털</span>
-        <span class="name">앤커 사운드코어 리버티 버즈 2 무선 블루투스 이어폰 D1206, 블랙, D1206</span>
-        <div class="price-row">
-          <span class="price">199,900원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9776982284&amp;itemId=29268293499&amp;vendorItemId=96185638564&amp;traceid=V0-153-a5db2f2b8ab3248f&amp;clickBeacon=46b442a0-fbbf-11f1-829d-c3a1af5c818b%7E3&amp;requestid=20261220001716791274824759&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="가전디지털 앤커 사운드코어 리버티 5 프로 enc 무선 블루투스 이어폰 d1203 미드나잇 블랙 201,900">
-        <span class="cat"><span class="num">3.</span>가전디지털</span>
-        <span class="name">앤커 사운드코어 리버티 5 프로 ENC 무선 블루투스 이어폰 D1203 미드나잇 블랙</span>
-        <div class="price-row">
-          <span class="price">201,900원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9546164062&amp;itemId=28479614099&amp;vendorItemId=95429779507&amp;traceid=V0-153-10e4f278a38a04f6&amp;requestid=20261220001716791274824759&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=8" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      </ol>
-    </div>
-  </details>
-  <details class="acc" data-group="archive">
-    <summary><span>2026년 12월 20일 · 점심 세트 <span class="s-meta"> · 식품·주방</span></span></summary>
-    <div class="acc-body">
-      <ol>
-      <li class="item" data-q="식품 신라면 120g 12,440">
-        <span class="cat"><span class="num">1.</span>식품</span>
-        <span class="name">신라면 120g</span>
-        <div class="price-row">
-          <span class="price">12,440원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=7958974&amp;itemId=1035117811&amp;vendorItemId=84993759353&amp;traceid=V0-143-2d25f09476b2dcfc&amp;pt=0&amp;slot=3" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="로켓프레시 곰곰 맥반석 구운란 7,990">
-        <span class="cat"><span class="num">2.</span>로켓프레시</span>
-        <span class="name">곰곰 맥반석 구운란</span>
-        <div class="price-row">
-          <span class="price">7,990원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=1354181605&amp;itemId=13079252201&amp;vendorItemId=80340874439&amp;traceid=V0-143-e7ba97ac615c407c&amp;pt=0&amp;slot=4" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="주방용품 크린랩 매일쓰는 고무장갑 12,100">
-        <span class="cat"><span class="num">3.</span>주방용품</span>
-        <span class="name">크린랩 매일쓰는 고무장갑</span>
-        <div class="price-row">
-          <span class="price">12,100원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=7879453566&amp;itemId=22206769463&amp;vendorItemId=89252878619&amp;traceid=V0-143-b7fe5bbff66dd362&amp;pt=0&amp;slot=22" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      </ol>
-    </div>
-  </details>
-  <details class="acc" data-group="archive">
-    <summary><span>2026년 12월 20일 · 아침 세트 <span class="s-meta"> · 생활용품·생필품</span></span></summary>
-    <div class="acc-body">
-      <ol>
-      <li class="item" data-q="생활용품 다우니 초고농축 호텔 컬렉션 섬유유연제 미스티크 리필 22,900">
-        <span class="cat"><span class="num">1.</span>생활용품</span>
-        <span class="name">다우니 초고농축 호텔 컬렉션 섬유유연제 미스티크 리필</span>
-        <div class="price-row">
-          <span class="price">22,900원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=8276935584&amp;itemId=26576680004&amp;vendorItemId=91817487380&amp;traceid=V0-143-cbe405ecbe3c106f&amp;pt=0&amp;slot=1" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="뷰티 일리윤 세라마이드 아토 대용량 바디로션 22,120">
-        <span class="cat"><span class="num">2.</span>뷰티</span>
-        <span class="name">일리윤 세라마이드 아토 대용량 바디로션</span>
-        <div class="price-row">
-          <span class="price">22,120원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9039379842&amp;itemId=26848970374&amp;vendorItemId=94075152010&amp;traceid=V0-143-f0de6cc045f18ac6&amp;pt=0&amp;slot=6" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      <li class="item" data-q="출산/유아 블루나 본 시그니처 도톰한 아기 물티슈 엠보싱 캡형 11,070">
-        <span class="cat"><span class="num">3.</span>출산/유아</span>
-        <span class="name">블루나 본 시그니처 도톰한 아기 물티슈 엠보싱 캡형</span>
-        <div class="price-row">
-          <span class="price">11,070원</span>
-          <span class="badge">로켓배송</span>
-        </div>
-        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9597427089&amp;itemId=28650600903&amp;vendorItemId=95593067149&amp;traceid=V0-143-7530fccb03a2ca35&amp;pt=0&amp;slot=14" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
-      </li>
-      </ol>
-    </div>
-  </details>
-      <p id="empty" class="empty-msg">검색 결과가 없습니다.</p>
-    </main>
-    <footer>가격·배송 정보는 2026년 12월 25일 기준이며 달라질 수 있습니다. · 데일리 샵 랩</footer>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=2119214381&amp;itemId=3597747774&amp;vendorItemId=71583470455&amp;traceid=V0-113-850a2b31c09b3d80&amp;pt=0&amp;slot=20" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
   </div>
-  <script>(function(){var q=document.getElementById("q"),e=document.getElementById("empty");if(!q)return;q.addEventListener("input",function(){var v=q.value.trim().toLowerCase(),vis=0;document.querySelectorAll("[data-group]").forEach(function(g){var m=0;g.querySelectorAll("li.item").forEach(function(li){var ok=!v||li.dataset.q.indexOf(v)!==-1;li.style.display=ok?"":"none";if(ok){m++;vis++;}});g.style.display=m?"":"none";if(g.tagName==="DETAILS"){g.open=!!v&&m>0;}});if(e)e.style.display=vis?"none":"block";});})();</script>
+</li>
+<li class="card hero-card" data-top="tech" data-sub="charge" data-q="apple 정품 전원 어댑터 20w usb c apple 가전디지털 가전디지털 가전·디지털 충전·전원 12월 25일 · 저녁 세트 전자제품 특가 워치 22,400 로켓배송">
+  <div class="thumb"><img src="https://img5a.coupangcdn.com/image/1025_amir_coupang_oct_80k/337c/6f9e8514fcfd9526e0eabab41c0ae0a2fa18aff939c9b55904b8805717dc.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🔌</span></div>
+  <div class="body">
+    <div class="chips"><span class="rank">2번 픽</span><span class="set-label">12월 25일 · 저녁 세트</span></div>
+    <h3 class="name">Apple 정품 전원 어댑터 20W USB C</h3>
+    <div class="price-row">
+      <span class="price">22,400원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=8554238867&amp;itemId=3892998437&amp;vendorItemId=88946948908&amp;traceid=V0-113-8928c09ffaab5c3f&amp;pt=0&amp;slot=16" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card hero-card" data-top="tech" data-sub="charge" data-q="신지모루 단선 방지 c타입-c타입 l자형 앵글 우븐 패브릭 100w pd 초고속 충전 케이블 신지모루 가전디지털 가전디지털 가전·디지털 충전·전원 12월 25일 · 저녁 세트 전자제품 특가 워치 5,330 로켓배송">
+  <div class="thumb"><img src="https://image12.coupangcdn.com/image/retail/images/141947217610434-228175e7-bd0e-43a3-ac2b-ad2ba6c16645.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🔌</span></div>
+  <div class="body">
+    <div class="chips"><span class="rank">3번 픽</span><span class="set-label">12월 25일 · 저녁 세트</span></div>
+    <h3 class="name">신지모루 단선 방지 C타입-C타입 L자형 앵글 우븐 패브릭 100W PD 초고속 충전 케이블</h3>
+    <div class="price-row">
+      <span class="price">5,330원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9157959912&amp;itemId=26973149470&amp;vendorItemId=93942031820&amp;traceid=V0-113-bd7c772461003895&amp;pt=0&amp;slot=19" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+    </ul>
+  </section>
+    <main>
+      <section class="list-sec" aria-labelledby="listTitle">
+        <div class="list-head">
+          <h2 id="listTitle">전체 상품</h2>
+          <span class="count" id="count">총 77개</span>
+        </div>
+        <ul class="cards" id="cards">
+<li class="card" data-top="food" data-sub="fresh" data-q="곰곰 촉촉 반숙란 (냉장) 곰곰 로켓프레시 로켓프레시 식품 신선·냉장 12월 25일 · 점심 세트 식품·주방 10,980 로켓배송">
+  <div class="thumb"><img src="https://image8.coupangcdn.com/image/retail/images/103571128560111-1766feca-7814-47fd-8a6a-6ef4486ef5a1.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🥬</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 25일 · 점심 세트</span></div>
+    <h3 class="name">곰곰 촉촉 반숙란 (냉장)</h3>
+    <div class="price-row">
+      <span class="price">10,980원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=1194639177&amp;itemId=2177439743&amp;vendorItemId=70175514691&amp;traceid=V0-143-597e3f51b07d091b&amp;pt=0&amp;slot=2" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="food" data-sub="meal" data-q="분센 시오페 슈퍼 점보 시오콘부 분센 식품 식품 식품 간편식·반찬 12월 25일 · 점심 세트 식품·주방 12,300 로켓배송">
+  <div class="thumb"><img src="https://img3a.coupangcdn.com/image/retail/images/2026/08/25/12/0/f8263d87-c954-4f23-8771-56c89208a4fa.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🍚</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 25일 · 점심 세트</span></div>
+    <h3 class="name">분센 시오페 슈퍼 점보 시오콘부</h3>
+    <div class="price-row">
+      <span class="price">12,300원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9715393352&amp;itemId=29041549496&amp;vendorItemId=95968688415&amp;traceid=V0-143-c1f4ed8924f610db&amp;pt=0&amp;slot=10" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="food" data-sub="meal" data-q="곰곰 김치볶음밥 (냉동) 곰곰 로켓프레시 로켓프레시 식품 간편식·반찬 12월 25일 · 점심 세트 식품·주방 11,090 로켓배송">
+  <div class="thumb"><img src="https://image1.coupangcdn.com/image/retail/images/1061357066466926-e012b7a0-a166-4a0c-8420-b64709cedf80.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🍚</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 25일 · 점심 세트</span></div>
+    <h3 class="name">곰곰 김치볶음밥 (냉동)</h3>
+    <div class="price-row">
+      <span class="price">11,090원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=185917305&amp;itemId=531676761&amp;vendorItemId=5016417157&amp;traceid=V0-143-dd0eeef1c9519f2f&amp;pt=0&amp;slot=5" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="life" data-sub="hygiene" data-q="충성 포켓용 핫팩 대형 160g 충성 생활용품 생활용품 생활·주방 위생·잡화 12월 25일 · 아침 세트 생활용품·생필품 16,500 로켓배송">
+  <div class="thumb"><img src="https://img2a.coupangcdn.com/image/retail/images/141827873471528-6123d2f2-374a-48bb-a4a7-403849a0e447.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🧻</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 25일 · 아침 세트</span></div>
+    <h3 class="name">충성 포켓용 핫팩 대형 160g</h3>
+    <div class="price-row">
+      <span class="price">16,500원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9831242547&amp;itemId=29589282375&amp;vendorItemId=3414447349&amp;traceid=V0-143-ee5a0495bc3b8283&amp;pt=0&amp;slot=1" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="beauty" data-sub="hair" data-q="미쟝센 컬링 에센스 2x 볼륨 컬 크림 미쟝센 뷰티 뷰티 뷰티 헤어 12월 25일 · 아침 세트 생활용품·생필품 10,910 로켓배송">
+  <div class="thumb"><img src="https://image12.coupangcdn.com/image/retail/images/148139126363192-d6ec7094-c1c1-442e-b4b4-df2843b18ea3.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">💇</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 25일 · 아침 세트</span></div>
+    <h3 class="name">미쟝센 컬링 에센스 2X 볼륨 컬 크림</h3>
+    <div class="price-row">
+      <span class="price">10,910원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=6550908547&amp;itemId=15328967019&amp;vendorItemId=84656621050&amp;traceid=V0-143-9af17f813ab7d03e&amp;pt=0&amp;slot=4" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="life" data-sub="baby" data-q="리벤스 시그니처 블랙라벨 아기 물티슈 엠보싱 캡형 리벤스 출산/유아 출산/유아 생활·주방 유아·반려 12월 25일 · 아침 세트 생활용품·생필품 11,210 로켓배송">
+  <div class="thumb"><img src="https://img3c.coupangcdn.com/image/retail/images/75712074640398-79875df2-230b-49f1-a322-577a51c12702.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🧸</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 25일 · 아침 세트</span></div>
+    <h3 class="name">리벤스 시그니처 블랙라벨 아기 물티슈 엠보싱 캡형</h3>
+    <div class="price-row">
+      <span class="price">11,210원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=8685879220&amp;itemId=25215120492&amp;vendorItemId=92211592879&amp;traceid=V0-143-4b61bf2cf17797f7&amp;pt=0&amp;slot=6" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="tech" data-sub="mobile" data-q="apple 애플펜슬 프로 apple 가전디지털 가전디지털 가전·디지털 pc·모바일 12월 24일 · 저녁 세트 전자제품 특가 워치 168,210 로켓배송">
+  <div class="thumb"><img src="https://image15.coupangcdn.com/image/vendor_inventory/7a65/fa897b1f927e6742d8a68adcab59725aa439f07836f2be9dc113ca5ab332.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">📱</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 24일 · 저녁 세트</span></div>
+    <h3 class="name">Apple 애플펜슬 프로</h3>
+    <div class="price-row">
+      <span class="price">168,210원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=8106270209&amp;itemId=22947179438&amp;vendorItemId=89981484435&amp;traceid=V0-113-ba85b1c9289d1f3f&amp;pt=0&amp;slot=17" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="tech" data-sub="charge" data-q="아이리버 25w 2포트 초고속 가정용 충전기 + ctoc 케이블 세트 아이리버 가전디지털 가전디지털 가전·디지털 충전·전원 12월 24일 · 저녁 세트 전자제품 특가 워치 8,800 로켓배송">
+  <div class="thumb"><img src="https://image13.coupangcdn.com/image/retail/images/2025/07/23/16/2/7b7d4684-f67c-4432-ae5d-3699e9240e55.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🔌</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 24일 · 저녁 세트</span></div>
+    <h3 class="name">아이리버 25W 2포트 초고속 가정용 충전기 + CtoC 케이블 세트</h3>
+    <div class="price-row">
+      <span class="price">8,800원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=8939019740&amp;itemId=26138373322&amp;vendorItemId=93118512226&amp;traceid=V0-113-fd1e07a2d9481cd8&amp;pt=0&amp;slot=9" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="tech" data-sub="appliance" data-q="디에스가추몰 충전식 무선 멀티 핸디 청소기 강력 흡입 초경량 진공청소기 디에스가추몰 가전디지털 가전디지털 가전·디지털 주방·생활가전 12월 24일 · 저녁 세트 전자제품 특가 워치 16,690 로켓배송">
+  <div class="thumb"><img src="https://img3c.coupangcdn.com/image/vendor_inventory/650b/79ec61ae07b1646a354e91f38d68f2c0e30750b54f1e79d6002d0840c05d.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🍳</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 24일 · 저녁 세트</span></div>
+    <h3 class="name">디에스가추몰 충전식 무선 멀티 핸디 청소기 강력 흡입 초경량 진공청소기</h3>
+    <div class="price-row">
+      <span class="price">16,690원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9427713974&amp;itemId=28026946675&amp;vendorItemId=96334054374&amp;traceid=V0-113-9f4d45253e4894f3&amp;pt=0&amp;slot=18" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="food" data-sub="fresh" data-q="하림 닭볶음탕용 (냉장) 하림 로켓프레시 로켓프레시 식품 신선·냉장 12월 24일 · 점심 세트 식품·주방 7,270 로켓배송">
+  <div class="thumb"><img src="https://img1a.coupangcdn.com/image/retail/images/1833198403156195-870a7688-ae4d-42ad-b32f-f331b254bd9f.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🥬</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 24일 · 점심 세트</span></div>
+    <h3 class="name">하림 닭볶음탕용 (냉장)</h3>
+    <div class="price-row">
+      <span class="price">7,270원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=1628662667&amp;itemId=2778352026&amp;vendorItemId=70768128146&amp;traceid=V0-143-468483cfb7c4b1f9&amp;pt=0&amp;slot=2" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="food" data-sub="snack" data-q="코카콜라 오리지널 코카콜라 식품 식품 식품 음료·간식 12월 24일 · 점심 세트 식품·주방 9,460 로켓배송">
+  <div class="thumb"><img src="https://img4a.coupangcdn.com/image/retail/images/2026/07/06/11/3/945ca35c-8ef0-4c9a-9256-b4c57ede68e8.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🥤</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 24일 · 점심 세트</span></div>
+    <h3 class="name">코카콜라 오리지널</h3>
+    <div class="price-row">
+      <span class="price">9,460원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=8114968257&amp;itemId=26429156280&amp;vendorItemId=95726522557&amp;traceid=V0-143-8366823466797979&amp;pt=0&amp;slot=4" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="food" data-sub="meal" data-q="곰곰 백명란젓갈 곰곰 로켓프레시 로켓프레시 식품 간편식·반찬 12월 24일 · 점심 세트 식품·주방 13,390 로켓배송">
+  <div class="thumb"><img src="https://image14.coupangcdn.com/image/retail/images/683478577949074-7ec546b8-aeb6-4bc3-840f-b1cb3990fbea.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🍚</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 24일 · 점심 세트</span></div>
+    <h3 class="name">곰곰 백명란젓갈</h3>
+    <div class="price-row">
+      <span class="price">13,390원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=7297193823&amp;itemId=6506392990&amp;vendorItemId=73800690048&amp;traceid=V0-143-baeac2c6df4f74e6&amp;pt=0&amp;slot=5" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="life" data-sub="hygiene" data-q="코멧 순백 3겹 라벤더 바닐라 롤화장지 코멧 생활용품 생활용품 생활·주방 위생·잡화 12월 24일 · 아침 세트 생활용품·생필품 21,770 로켓배송">
+  <div class="thumb"><img src="https://image1.coupangcdn.com/image/retail/images/101541717288379-1e216573-e4d2-492f-af77-61c51d2f198b.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🧻</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 24일 · 아침 세트</span></div>
+    <h3 class="name">코멧 순백 3겹 라벤더 바닐라 롤화장지</h3>
+    <div class="price-row">
+      <span class="price">21,770원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=261192458&amp;itemId=7633145557&amp;vendorItemId=74924265429&amp;traceid=V0-143-5875e3f7a89a609b&amp;pt=0&amp;slot=1" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="beauty" data-sub="hair" data-q="미쟝센 퍼펙트 오리지널 헤어 세럼 미쟝센 뷰티 뷰티 뷰티 헤어 12월 24일 · 아침 세트 생활용품·생필품 16,270 로켓배송">
+  <div class="thumb"><img src="https://img3c.coupangcdn.com/image/retail/images/2916176627518000-a6d44965-5973-4c66-a572-3577c419221c.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">💇</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 24일 · 아침 세트</span></div>
+    <h3 class="name">미쟝센 퍼펙트 오리지널 헤어 세럼</h3>
+    <div class="price-row">
+      <span class="price">16,270원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=7650005374&amp;itemId=18342839342&amp;vendorItemId=85487017269&amp;traceid=V0-143-e2ee9b7f11887fc6&amp;pt=0&amp;slot=7" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="life" data-sub="home" data-q="코코도르 시그니처 디퓨저 코코도르 가구/홈인테리어 가구/홈인테리어 생활·주방 홈·인테리어 12월 24일 · 아침 세트 생활용품·생필품 22,130 로켓배송">
+  <div class="thumb"><img src="https://image10.coupangcdn.com/image/retail/images/147629509846165-56b85a69-7176-489d-bd7f-9c6134c7691e.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🏠</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 24일 · 아침 세트</span></div>
+    <h3 class="name">코코도르 시그니처 디퓨저</h3>
+    <div class="price-row">
+      <span class="price">22,130원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=7154449918&amp;itemId=17506291410&amp;vendorItemId=70512980783&amp;traceid=V0-143-82b69182b9f6a844&amp;pt=0&amp;slot=13" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="tech" data-sub="ear" data-q="apple usb-c 커넥터 earpods apple 가전디지털 가전디지털 가전·디지털 이어폰·음향 12월 23일 · 저녁 세트 전자제품 특가 워치 27,720 로켓배송">
+  <div class="thumb"><img src="https://img1c.coupangcdn.com/image/1025_amir_coupang_oct_80k/f4ad/0b8783dc665eaa6b7088efd8152d14d08f51878a3a5bb80b1eb67a60a775.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🎧</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 23일 · 저녁 세트</span></div>
+    <h3 class="name">Apple USB-C 커넥터 EarPods</h3>
+    <div class="price-row">
+      <span class="price">27,720원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=8300107736&amp;itemId=25246423475&amp;vendorItemId=90965273088&amp;traceid=V0-113-6d3bd893a0f3e865&amp;pt=0&amp;slot=1" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="tech" data-sub="charge" data-q="팬톤 pd 22.5w 고속충전 대용량 케이블 일체형 보조배터리 10000mah 팬톤 가전디지털 가전디지털 가전·디지털 충전·전원 12월 23일 · 저녁 세트 전자제품 특가 워치 18,900 로켓배송">
+  <div class="thumb"><img src="https://img4c.coupangcdn.com/image/vendor_inventory/a1b0/57d9ec7e0337e5bae389aa591edf5a09c8e556b738cefc533de6331a960e.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🔌</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 23일 · 저녁 세트</span></div>
+    <h3 class="name">팬톤 PD 22.5W 고속충전 대용량 케이블 일체형 보조배터리 10000mAh</h3>
+    <div class="price-row">
+      <span class="price">18,900원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=7925483056&amp;itemId=21787007376&amp;vendorItemId=88835705816&amp;traceid=V0-113-f89728f61fd6871b&amp;pt=0&amp;slot=5" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="tech" data-sub="mobile" data-q="셀루미 메가 스틱 올인원 스마트폰 셀카봉 삼각대 171.7cm 셀루미 가전디지털 가전디지털 가전·디지털 pc·모바일 12월 23일 · 저녁 세트 전자제품 특가 워치 12,900 로켓배송">
+  <div class="thumb"><img src="https://img3c.coupangcdn.com/image/retail/images/2025/07/14/10/0/c57c920c-05a3-47d1-b59c-0b0977a8856f.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">📱</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 23일 · 저녁 세트</span></div>
+    <h3 class="name">셀루미 메가 스틱 올인원 스마트폰 셀카봉 삼각대 171.7cm</h3>
+    <div class="price-row">
+      <span class="price">12,900원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=8915242678&amp;itemId=26046876968&amp;vendorItemId=93028357799&amp;traceid=V0-113-32aa3336abf6cce1&amp;pt=0&amp;slot=16" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="food" data-sub="snack" data-q="kitkat f1 초콜릿 3p kitkat 식품 식품 식품 음료·간식 12월 23일 · 점심 세트 식품·주방 11,940 로켓배송">
+  <div class="thumb"><img src="https://image4.coupangcdn.com/image/retail/images/43977781-93dc-41b3-ba16-050ecbec39eb14082933304488015757.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🥤</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 23일 · 점심 세트</span></div>
+    <h3 class="name">KitKat F1 초콜릿 3p</h3>
+    <div class="price-row">
+      <span class="price">11,940원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9769483950&amp;itemId=29259366970&amp;vendorItemId=96177250419&amp;traceid=V0-143-2ff24150a044c8b5&amp;pt=0&amp;slot=1" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="food" data-sub="fresh" data-q="스윗토 스테비아 대추방울토마토 스윗토 로켓프레시 로켓프레시 식품 신선·냉장 12월 23일 · 점심 세트 식품·주방 7,660 로켓배송">
+  <div class="thumb"><img src="https://image15.coupangcdn.com/image/retail/images/625884023263663-67163d4a-0e6b-4d9c-a18c-bf1b61d36821.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🥬</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 23일 · 점심 세트</span></div>
+    <h3 class="name">스윗토 스테비아 대추방울토마토</h3>
+    <div class="price-row">
+      <span class="price">7,660원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=4744789493&amp;itemId=6032995407&amp;vendorItemId=73330579108&amp;traceid=V0-143-2195a851bf0297b4&amp;pt=0&amp;slot=5" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="life" data-sub="kitchen" data-q="스카치브라이트 베이직 제로 스크래치 스펀지 수세미 스카치브라이트 주방용품 주방용품 생활·주방 주방용품 12월 23일 · 점심 세트 식품·주방 10,100 로켓배송">
+  <div class="thumb"><img src="https://image14.coupangcdn.com/image/retail/images/374857959409947-07e13cd2-bf10-4480-81b1-e7c748917fa7.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🍽️</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 23일 · 점심 세트</span></div>
+    <h3 class="name">스카치브라이트 베이직 제로 스크래치 스펀지 수세미</h3>
+    <div class="price-row">
+      <span class="price">10,100원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=2140167813&amp;itemId=3634663228&amp;vendorItemId=71620215807&amp;traceid=V0-143-40431b1b2f9f1a99&amp;pt=0&amp;slot=18" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="beauty" data-sub="cleanse" data-q="센카 퍼펙트 휩 프레시 클렌징 폼 센카 뷰티 뷰티 뷰티 클렌징 12월 23일 · 아침 세트 생활용품·생필품 17,900 로켓배송">
+  <div class="thumb"><img src="https://image11.coupangcdn.com/image/retail/images/649404505332720-51a60066-9e61-43ac-b120-a1f24ba094c9.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🧼</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 23일 · 아침 세트</span></div>
+    <h3 class="name">센카 퍼펙트 휩 프레시 클렌징 폼</h3>
+    <div class="price-row">
+      <span class="price">17,900원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=8610798007&amp;itemId=19459667881&amp;vendorItemId=85656229794&amp;traceid=V0-143-fbbe9c521bb3d5ed&amp;pt=0&amp;slot=2" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="life" data-sub="baby" data-q="탐사 실속형 배변패드 탐사 반려/애완용품 반려/애완용품 생활·주방 유아·반려 12월 23일 · 아침 세트 생활용품·생필품 8,990 로켓배송">
+  <div class="thumb"><img src="https://image2.coupangcdn.com/image/retail/images/1773581683249931-fa42c3ab-5e91-4375-b560-0f961cf33577.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🧸</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 23일 · 아침 세트</span></div>
+    <h3 class="name">탐사 실속형 배변패드</h3>
+    <div class="price-row">
+      <span class="price">8,990원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=7299719601&amp;itemId=19587968745&amp;vendorItemId=86695373701&amp;traceid=V0-143-a654f2eb1a75f0f5&amp;pt=0&amp;slot=3" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="life" data-sub="clean" data-q="코멧 뽑아쓰는 분리수거 배접 비닐봉투 코멧 생활용품 생활용품 생활·주방 세탁·청소 12월 23일 · 아침 세트 생활용품·생필품 12,690 로켓배송">
+  <div class="thumb"><img src="https://image6.coupangcdn.com/image/retail/images/2192781495190-824c4757-6f4e-4b9d-a9a1-55eecdff3441.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🧺</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 23일 · 아침 세트</span></div>
+    <h3 class="name">코멧 뽑아쓰는 분리수거 배접 비닐봉투</h3>
+    <div class="price-row">
+      <span class="price">12,690원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=8350616562&amp;itemId=26240697425&amp;vendorItemId=93219373249&amp;traceid=V0-143-1bceaf9322725bf6&amp;pt=0&amp;slot=4" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="tech" data-sub="mobile" data-q="apple 2026 애플워치 se3 알루미늄 케이스 apple 가전디지털 가전디지털 가전·디지털 pc·모바일 12월 22일 · 저녁 세트 전자제품 특가 워치 318,990 로켓배송">
+  <div class="thumb"><img src="https://img4c.coupangcdn.com/image/retail/images/2026/09/10/5/3/cd1aebdf-b9a8-47e1-9ce0-518afad3f4b7.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">📱</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 22일 · 저녁 세트</span></div>
+    <h3 class="name">Apple 2026 애플워치 SE3 알루미늄 케이스</h3>
+    <div class="price-row">
+      <span class="price">318,990원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9729220370&amp;itemId=29114651316&amp;vendorItemId=96039240834&amp;traceid=V0-113-497ed9b2b1e9d36e&amp;pt=0&amp;slot=61" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="tech" data-sub="appliance" data-q="쿠쿠 전자레인지 다이얼식 20l 쿠쿠 가전디지털 가전디지털 가전·디지털 주방·생활가전 12월 22일 · 저녁 세트 전자제품 특가 워치 58,900 로켓배송">
+  <div class="thumb"><img src="https://image1.coupangcdn.com/image/retail/images/1739905866850695-52c0e620-29f6-47c8-9f08-66f8f62b67e7.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🍳</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 22일 · 저녁 세트</span></div>
+    <h3 class="name">쿠쿠 전자레인지 다이얼식 20L</h3>
+    <div class="price-row">
+      <span class="price">58,900원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=6784715012&amp;itemId=15967393537&amp;vendorItemId=5493101444&amp;traceid=V0-113-70e181a43b411328&amp;pt=0&amp;slot=6" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="tech" data-sub="season" data-q="홈플래닛 초음파 가습기 4l 홈플래닛 가전디지털 가전디지털 가전·디지털 계절가전 12월 22일 · 저녁 세트 전자제품 특가 워치 23,690 로켓배송">
+  <div class="thumb"><img src="https://img2c.coupangcdn.com/image/retail/images/26159416953419-37907c07-742f-4851-af1e-1d2a176b996f.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">❄️</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 22일 · 저녁 세트</span></div>
+    <h3 class="name">홈플래닛 초음파 가습기 4L</h3>
+    <div class="price-row">
+      <span class="price">23,690원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=324788226&amp;itemId=3801974770&amp;vendorItemId=86953840553&amp;traceid=V0-113-3edcd694e7edecd4&amp;pt=0&amp;slot=28" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="food" data-sub="snack" data-q="코카콜라 오리지널 무라벨 코카콜라 식품 식품 식품 음료·간식 12월 22일 · 점심 세트 식품·주방 22,880 로켓배송">
+  <div class="thumb"><img src="https://image14.coupangcdn.com/image/retail/images/72119462392276-8286be46-3169-42fe-b0a7-b401f4170aac.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🥤</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 22일 · 점심 세트</span></div>
+    <h3 class="name">코카콜라 오리지널 무라벨</h3>
+    <div class="price-row">
+      <span class="price">22,880원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=7310929139&amp;itemId=25822417217&amp;vendorItemId=88377301380&amp;traceid=V0-143-3a54baae134bf519&amp;pt=0&amp;slot=3" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="food" data-sub="fresh" data-q="[로켓프레시] dole 칠레산 right now 바로먹는 후숙 아보카도 dole 로켓프레시 로켓프레시 식품 신선·냉장 12월 22일 · 점심 세트 식품·주방 11,000 로켓배송">
+  <div class="thumb"><img src="https://image6.coupangcdn.com/image/retail/images/13143991608455-445e1f45-f489-48cf-be36-11adb2a1b0cd.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🥬</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 22일 · 점심 세트</span></div>
+    <h3 class="name">[로켓프레시] Dole 칠레산 Right Now 바로먹는 후숙 아보카도</h3>
+    <div class="price-row">
+      <span class="price">11,000원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9238439802&amp;itemId=27316271505&amp;vendorItemId=94282700246&amp;traceid=V0-143-e55141a1406655a0&amp;pt=0&amp;slot=5" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="food" data-sub="meal" data-q="곰곰 광천 도시락김 곰곰 식품 식품 식품 간편식·반찬 12월 22일 · 점심 세트 식품·주방 10,780 로켓배송">
+  <div class="thumb"><img src="https://image12.coupangcdn.com/image/retail/images/2103892798958148-0a1e71dc-9d14-4854-9c03-e7b13c2ab4ed.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🍚</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 22일 · 점심 세트</span></div>
+    <h3 class="name">곰곰 광천 도시락김</h3>
+    <div class="price-row">
+      <span class="price">10,780원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=266254917&amp;itemId=834542714&amp;vendorItemId=5124578637&amp;traceid=V0-143-7eba649f055d7e5d&amp;pt=0&amp;slot=4" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="life" data-sub="baby" data-q="bebeen 120 유아물티슈 캡형 bebeen 출산/유아 출산/유아 생활·주방 유아·반려 12월 22일 · 아침 세트 생활용품·생필품 11,600 로켓배송">
+  <div class="thumb"><img src="https://image8.coupangcdn.com/image/retail/images/1423721803262108-18b9773d-b5e2-4ccc-b3c7-cb3ed11ad1af.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🧸</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 22일 · 아침 세트</span></div>
+    <h3 class="name">Bebeen 120 유아물티슈 캡형</h3>
+    <div class="price-row">
+      <span class="price">11,600원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=8548508229&amp;itemId=21436080703&amp;vendorItemId=84095676789&amp;traceid=V0-143-ff37ad35591c9c7c&amp;pt=0&amp;slot=1" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="life" data-sub="hygiene" data-q="듀라셀 알카라인 aa 건전지 듀라셀 생활용품 생활용품 생활·주방 위생·잡화 12월 22일 · 아침 세트 생활용품·생필품 14,900 로켓배송">
+  <div class="thumb"><img src="https://image15.coupangcdn.com/image/retail/images/943896774536058-084f28ad-2c21-4ee4-bcc0-e6912a06198e.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🧻</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 22일 · 아침 세트</span></div>
+    <h3 class="name">듀라셀 알카라인 AA 건전지</h3>
+    <div class="price-row">
+      <span class="price">14,900원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=130164876&amp;itemId=21326386046&amp;vendorItemId=4949572331&amp;traceid=V0-143-f0e7e0b4d5b695e9&amp;pt=0&amp;slot=2" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="beauty" data-sub="skin" data-q="아이깨끗해 핸드워시 순 파우더향 리필용 아이깨끗해 뷰티 뷰티 뷰티 스킨·바디 12월 22일 · 아침 세트 생활용품·생필품 19,900 로켓배송">
+  <div class="thumb"><img src="https://image12.coupangcdn.com/image/retail/images/943976918757108-379f34b2-ab8d-426d-9172-13a692f83766.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🧴</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 22일 · 아침 세트</span></div>
+    <h3 class="name">아이깨끗해 핸드워시 순 파우더향 리필용</h3>
+    <div class="price-row">
+      <span class="price">19,900원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=8802041287&amp;itemId=24297078811&amp;vendorItemId=87019740729&amp;traceid=V0-143-b6eb26fb5939f113&amp;pt=0&amp;slot=6" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="tech" data-sub="ear" data-q="apple 2025 에어팟 프로 3 usb-c 블루투스 이어폰 apple 가전디지털 가전디지털 가전·디지털 이어폰·음향 12월 21일 · 저녁 세트 전자제품 특가 워치 319,000 로켓배송">
+  <div class="thumb"><img src="https://img1c.coupangcdn.com/image/retail/images/13880464300917-2f4f4e1b-9bb7-4b73-ba97-0ea444b9e2d9.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🎧</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 21일 · 저녁 세트</span></div>
+    <h3 class="name">Apple 2025 에어팟 프로 3 USB-C 블루투스 이어폰</h3>
+    <div class="price-row">
+      <span class="price">319,000원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9024163013&amp;itemId=26462308675&amp;vendorItemId=93437588392&amp;traceid=V0-113-848acafd9e852dbc&amp;pt=0&amp;slot=1" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="tech" data-sub="charge" data-q="신지모루 c to c pd 고속충전 케이블 60w 신지모루 가전디지털 가전디지털 가전·디지털 충전·전원 12월 21일 · 저녁 세트 전자제품 특가 워치 6,900 로켓배송">
+  <div class="thumb"><img src="https://img1c.coupangcdn.com/image/retail/images/125088100331489-9c389a4c-9d3a-47ea-b93c-b71fd55253a5.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🔌</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 21일 · 저녁 세트</span></div>
+    <h3 class="name">신지모루 C to C PD 고속충전 케이블 60W</h3>
+    <div class="price-row">
+      <span class="price">6,900원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9344838202&amp;itemId=13761827932&amp;vendorItemId=81012487257&amp;traceid=V0-113-0a9564caf484529f&amp;pt=0&amp;slot=3" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="tech" data-sub="season" data-q="hanilmedical 탄소열선 고급 전기요 hl-d205(25) hanilmedical 가전디지털 가전디지털 가전·디지털 계절가전 12월 21일 · 저녁 세트 전자제품 특가 워치 27,900 로켓배송">
+  <div class="thumb"><img src="https://image3.coupangcdn.com/image/retail/images/213045621520415-179662fb-0af6-47d8-8b45-f87ce362a55b.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">❄️</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 21일 · 저녁 세트</span></div>
+    <h3 class="name">HanilMedical 탄소열선 고급 전기요 HL-D205(25)</h3>
+    <div class="price-row">
+      <span class="price">27,900원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9150828084&amp;itemId=23742803694&amp;vendorItemId=70964612078&amp;traceid=V0-113-f97adfce32a80899&amp;pt=0&amp;slot=4" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="food" data-sub="snack" data-q="하이뮨 프로틴 밸런스 액티브 오리지널 하이뮨 식품 식품 식품 음료·간식 12월 21일 · 점심 세트 식품·주방 28,000 로켓배송">
+  <div class="thumb"><img src="https://image4.coupangcdn.com/image/retail/images/93573224814735-ea8cd318-f77d-43bd-957b-62d4fcd7b4b0.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🥤</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 21일 · 점심 세트</span></div>
+    <h3 class="name">하이뮨 프로틴 밸런스 액티브 오리지널</h3>
+    <div class="price-row">
+      <span class="price">28,000원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=6979534638&amp;itemId=15078790606&amp;vendorItemId=82300980388&amp;traceid=V0-143-fcc756c5ba033147&amp;pt=0&amp;slot=2" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="food" data-sub="fresh" data-q="곰곰 촉촉 반숙란 (냉장) 곰곰 로켓프레시 로켓프레시 식품 신선·냉장 12월 21일 · 점심 세트 식품·주방 8,850 로켓배송">
+  <div class="thumb"><img src="https://image10.coupangcdn.com/image/retail/images/261833575487216-427a4b4a-2e97-41c3-b3bd-994af884ecd0.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🥬</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 21일 · 점심 세트</span></div>
+    <h3 class="name">곰곰 촉촉 반숙란 (냉장)</h3>
+    <div class="price-row">
+      <span class="price">8,850원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=1194639177&amp;itemId=2177439168&amp;vendorItemId=70175514685&amp;traceid=V0-143-597e3f51b07d091b&amp;pt=0&amp;slot=5" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="life" data-sub="kitchen" data-q="탐사 해달별 종이컵 185ml 탐사 주방용품 주방용품 생활·주방 주방용품 12월 21일 · 점심 세트 식품·주방 21,890 로켓배송">
+  <div class="thumb"><img src="https://img4a.coupangcdn.com/image/retail/images/146939902812484-6e761b86-48ae-43ce-aa78-0c3e4f68eb59.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🍽️</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 21일 · 점심 세트</span></div>
+    <h3 class="name">탐사 해달별 종이컵 185ml</h3>
+    <div class="price-row">
+      <span class="price">21,890원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=320322651&amp;itemId=1094726805&amp;vendorItemId=5613506031&amp;traceid=V0-143-645283cb0765d8ed&amp;pt=0&amp;slot=9" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="beauty" data-sub="skin" data-q="세타필 모이스춰라이징 크림 세타필 뷰티 뷰티 뷰티 스킨·바디 12월 21일 · 아침 세트 생활용품·생필품 17,450 로켓배송">
+  <div class="thumb"><img src="https://image4.coupangcdn.com/image/retail/images/107773577349111-724cc438-f29e-4636-9a1c-0a4b7bcb57b6.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🧴</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 21일 · 아침 세트</span></div>
+    <h3 class="name">세타필 모이스춰라이징 크림</h3>
+    <div class="price-row">
+      <span class="price">17,450원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9303936790&amp;itemId=14017346930&amp;vendorItemId=80519514869&amp;traceid=V0-143-5ab312a2120cbdec&amp;pt=0&amp;slot=1" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="life" data-sub="home" data-q="보몽드 극세사 뉴쏘울 누빔패드 보몽드 가구/홈인테리어 가구/홈인테리어 생활·주방 홈·인테리어 12월 21일 · 아침 세트 생활용품·생필품 17,900 로켓배송">
+  <div class="thumb"><img src="https://image4.coupangcdn.com/image/retail/images/220876650005114-87d54959-23f2-4839-a2cb-30fabf8f249b.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🏠</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 21일 · 아침 세트</span></div>
+    <h3 class="name">보몽드 극세사 뉴쏘울 누빔패드</h3>
+    <div class="price-row">
+      <span class="price">17,900원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=126289261&amp;itemId=24263119928&amp;vendorItemId=91279813131&amp;traceid=V0-143-76b4a3a51215e1a6&amp;pt=0&amp;slot=3" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="life" data-sub="hygiene" data-q="코멧 코지 파우더 도톰한 3겹 천연펄프 화장지 코멧 생활용품 생활용품 생활·주방 위생·잡화 12월 21일 · 아침 세트 생활용품·생필품 10,730 로켓배송">
+  <div class="thumb"><img src="https://image12.coupangcdn.com/image/retail/images/966979868318849-2049b77c-4324-44c1-868f-5e83ed157883.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🧻</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 21일 · 아침 세트</span></div>
+    <h3 class="name">코멧 코지 파우더 도톰한 3겹 천연펄프 화장지</h3>
+    <div class="price-row">
+      <span class="price">10,730원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=8056327270&amp;itemId=22700116361&amp;vendorItemId=89735745925&amp;traceid=V0-143-b6521565dc9511da&amp;pt=0&amp;slot=4" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="tech" data-sub="ear" data-q="앤커 사운드코어 에어로클립 2 무선 오픈형 블루투스 이어폰 d1105 앤커 가전디지털 가전디지털 가전·디지털 이어폰·음향 12월 20일 · 저녁 세트 전자제품 특가 워치 · 이어폰 편 237,400 로켓배송">
+  <div class="thumb"><img src="https://ads-partners.coupang.com/image1/Dn80Y_jliVnFSfWPDqDFqhQ5KEqgp_S5KNUnHMWU6kAR39m4U758HZqoSU2xhhuqwro3WEGTUpQpwHhoCpj8_8z5T-71EoRsea8ryeEkKe9zEA1awWtvzLRoehERc0jjtwjdXDY7NmIDeWc0upgTF6qLcRoykT1tVDl4arg6qm8r4hTgUzUa0Ht4I8D5xcAlNdcH_-2-nHTrovDE_5Nw_KyfuFHSWkMZH7cVBzHo8vSDsFS_BAS9XaXHxRCXV58q-adZnkrwDv5p50qv5_hPS7ZwCP3KaSm7IjTHhrAafqf2i1cUgklXv-G-xzkk2CtWqS5fz58VxOce8MXvyHS0vxyVbL56eWWExmma_A0EClA3Sj7pG0Q2_Tae6PctsOHJvBcwfLzj0eEM5Z2HKbSmmYEFHLzZU1As5-dt-98R3bFLUnab8MGYOXoAaUSngyO1Yfc6sm6Y7QVwNSm7wanueCeEyuH1HsRun5q4CxFsh4OCwvuBvgzEktqCYYfmm25Ky_kVOrjGZCv17vvalYpD1wCwHjpXVJBOrVse_ljW5DUhRWQ=" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🎧</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 20일 · 저녁 세트</span></div>
+    <h3 class="name">앤커 사운드코어 에어로클립 2 무선 오픈형 블루투스 이어폰 D1105</h3>
+    <div class="price-row">
+      <span class="price">237,400원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9777002588&amp;itemId=29268383803&amp;vendorItemId=96185721539&amp;traceid=V0-153-f37048702917d637&amp;requestid=20261220001658550083811945&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=6" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="tech" data-sub="ear" data-q="앤커 사운드코어 리버티 버즈 2 무선 블루투스 이어폰 d1206, 블랙, d1206 앤커 가전디지털 가전디지털 가전·디지털 이어폰·음향 12월 20일 · 저녁 세트 전자제품 특가 워치 · 이어폰 편 199,900 로켓배송">
+  <div class="thumb"><img src="https://ads-partners.coupang.com/image1/pw0qZ6uuGFZxrHcwp2ryArJODaD2obIRnMagiBO-014ZMg1YZYgasYSorjG8RwoOlfCNPaxGD4R-B02wJ7mpwW-Xk7Icl10-JjRYH6-ZEG9z7gb2ThSKkno0PXjOyZLvagH3em8moXvvwYN6lKXTctUz1zexkVXEhiBFnwcP2tHnrQIh4-gCwTF1cpY26pbnhd-4bzlmkDNZkpSQNfHYI-dKRVv7qJ3SIlixhEn2oRlVAg2wBOBM4iTpSiVVl9tt9W48hMuuYFqZkG6csSXBBRC56AYMHuMAnodhk5qisk9_wOxR0Hz_iIuQK7JBmgf2AFJcF4hHnaMQXtj2j90HLUtkhSluSNVfn1mCty5NYZt3lNKmqLpKhFDA-e39S2ORcQHBymPwdjTu7ssDSNnAMe9iFKK8xVKua59dZwcnapqsRhmmKKHt_x7CBwFR2PZnueC6x-7rmYazahhAY3XDv4agDHDqd27Go1dASXTnY4LmCCM6xM47zea6jSZtkdwS3XScEhzGxE0awbEfMHUBY8HpXHKcMcU=" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🎧</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 20일 · 저녁 세트</span></div>
+    <h3 class="name">앤커 사운드코어 리버티 버즈 2 무선 블루투스 이어폰 D1206, 블랙, D1206</h3>
+    <div class="price-row">
+      <span class="price">199,900원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9776982284&amp;itemId=29268293499&amp;vendorItemId=96185638564&amp;traceid=V0-153-a5db2f2b8ab3248f&amp;clickBeacon=46b442a0-fbbf-11f1-829d-c3a1af5c818b%7E3&amp;requestid=20261220001716791274824759&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="tech" data-sub="ear" data-q="앤커 사운드코어 리버티 5 프로 enc 무선 블루투스 이어폰 d1203 미드나잇 블랙 앤커 가전디지털 가전디지털 가전·디지털 이어폰·음향 12월 20일 · 저녁 세트 전자제품 특가 워치 · 이어폰 편 201,900 로켓배송">
+  <div class="thumb"><img src="https://ads-partners.coupang.com/image1/6kdr7vwC_3xoLQnV6nm4qZt6pqwKNji8bfFhshNg_JhrVmjBRKs4YJmh2xPHGjFapOkEHlzoLJ77OTvBzu1DGG36nXDxfLDv5Suks7xHlgKFsVjhplg-3e5nHHMoJDX123oe3KuFUmd7p_sFzv6s_hP2C9A3lv5yTc9J4MK3lQ2evKFK_4rTZMR7GxuiIzcTlleHh6Aisu3-oCPow3slpmpRethxcZliKRecmhwsP1wuBMlg7E7AzqGdwnW1mcTGG-SvRY3FY_E1TRCf-gFyHYxAThwOz53j9_cTrm9C3ghrrN4QYL6nCTFT6UUIMl4JzoqNElKjNXCzM8_uiaCTvKaq48VDuJFieDV0QaPLY6YrOn-myNYNdQw4rx6RF5T13NBlhsI6Yur-TlML4IHDluwgpZy-eIwHRuf51NWL-w5eLlTMdIR-NXbKFX-Yg9asRgxWrJdno9Uomc2FruLuxpAKB6YVudixoSw51uK9ceKVebKmDQWEM_ZF8z6WaCZo_-_35szBidJMIBBwNfngqNrpg3yH-P8xuaR-321QqD5jXQA=" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🎧</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 20일 · 저녁 세트</span></div>
+    <h3 class="name">앤커 사운드코어 리버티 5 프로 ENC 무선 블루투스 이어폰 D1203 미드나잇 블랙</h3>
+    <div class="price-row">
+      <span class="price">201,900원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9546164062&amp;itemId=28479614099&amp;vendorItemId=95429779507&amp;traceid=V0-153-10e4f278a38a04f6&amp;requestid=20261220001716791274824759&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=8" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="food" data-sub="meal" data-q="신라면 120g 신라면 식품 식품 식품 간편식·반찬 12월 20일 · 점심 세트 식품·주방 12,440 로켓배송">
+  <div class="thumb"><img src="https://image6.coupangcdn.com/image/retail/images/177371624961544-9c3eac69-bed3-43a1-b290-0ef01f5b134c.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🍚</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 20일 · 점심 세트</span></div>
+    <h3 class="name">신라면 120g</h3>
+    <div class="price-row">
+      <span class="price">12,440원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=7958974&amp;itemId=1035117811&amp;vendorItemId=84993759353&amp;traceid=V0-143-2d25f09476b2dcfc&amp;pt=0&amp;slot=3" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="food" data-sub="fresh" data-q="곰곰 맥반석 구운란 곰곰 로켓프레시 로켓프레시 식품 신선·냉장 12월 20일 · 점심 세트 식품·주방 7,990 로켓배송">
+  <div class="thumb"><img src="https://image6.coupangcdn.com/image/retail/images/75313751686346-3073f2b3-0b15-45d2-9342-9ba8976263f5.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🥬</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 20일 · 점심 세트</span></div>
+    <h3 class="name">곰곰 맥반석 구운란</h3>
+    <div class="price-row">
+      <span class="price">7,990원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=1354181605&amp;itemId=13079252201&amp;vendorItemId=80340874439&amp;traceid=V0-143-e7ba97ac615c407c&amp;pt=0&amp;slot=4" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="life" data-sub="kitchen" data-q="크린랩 매일쓰는 고무장갑 크린랩 주방용품 주방용품 생활·주방 주방용품 12월 20일 · 점심 세트 식품·주방 12,100 로켓배송">
+  <div class="thumb"><img src="https://img2a.coupangcdn.com/image/retail/images/2024/03/27/16/6/106d45b8-724c-44f8-9f8e-0f5652d7fced.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🍽️</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 20일 · 점심 세트</span></div>
+    <h3 class="name">크린랩 매일쓰는 고무장갑</h3>
+    <div class="price-row">
+      <span class="price">12,100원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=7879453566&amp;itemId=22206769463&amp;vendorItemId=89252878619&amp;traceid=V0-143-b7fe5bbff66dd362&amp;pt=0&amp;slot=22" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="life" data-sub="clean" data-q="다우니 초고농축 호텔 컬렉션 섬유유연제 미스티크 리필 다우니 생활용품 생활용품 생활·주방 세탁·청소 12월 20일 · 아침 세트 생활용품·생필품 22,900 로켓배송">
+  <div class="thumb"><img src="https://img3c.coupangcdn.com/image/retail/images/267412639637201-3ba7c867-7a4b-4a16-86ce-79e344486453.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🧺</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 20일 · 아침 세트</span></div>
+    <h3 class="name">다우니 초고농축 호텔 컬렉션 섬유유연제 미스티크 리필</h3>
+    <div class="price-row">
+      <span class="price">22,900원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=8276935584&amp;itemId=26576680004&amp;vendorItemId=91817487380&amp;traceid=V0-143-cbe405ecbe3c106f&amp;pt=0&amp;slot=1" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="beauty" data-sub="skin" data-q="일리윤 세라마이드 아토 대용량 바디로션 일리윤 뷰티 뷰티 뷰티 스킨·바디 12월 20일 · 아침 세트 생활용품·생필품 22,120 로켓배송">
+  <div class="thumb"><img src="https://img5a.coupangcdn.com/image/retail/images/2025/11/14/17/2/4b5f2f81-33cd-49a6-b85b-1d94a600c4c7.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🧴</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 20일 · 아침 세트</span></div>
+    <h3 class="name">일리윤 세라마이드 아토 대용량 바디로션</h3>
+    <div class="price-row">
+      <span class="price">22,120원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9039379842&amp;itemId=26848970374&amp;vendorItemId=94075152010&amp;traceid=V0-143-f0de6cc045f18ac6&amp;pt=0&amp;slot=6" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="life" data-sub="baby" data-q="블루나 본 시그니처 도톰한 아기 물티슈 엠보싱 캡형 블루나 출산/유아 출산/유아 생활·주방 유아·반려 12월 20일 · 아침 세트 생활용품·생필품 11,070 로켓배송">
+  <div class="thumb"><img src="https://img1c.coupangcdn.com/image/retail/images/2026/06/11/11/4/1514ea10-ee4d-4029-9908-e72479f366bf.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🧸</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 20일 · 아침 세트</span></div>
+    <h3 class="name">블루나 본 시그니처 도톰한 아기 물티슈 엠보싱 캡형</h3>
+    <div class="price-row">
+      <span class="price">11,070원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9597427089&amp;itemId=28650600903&amp;vendorItemId=95593067149&amp;traceid=V0-143-7530fccb03a2ca35&amp;pt=0&amp;slot=14" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="tech" data-sub="appliance" data-q="필립스 보풀제거기 필립스 12월 19일 · 쇼츠 1번 가전디지털 가전·디지털 주방·생활가전 12월 19일 · 쇼츠 1번 쇼츠 추천 상품 9,520 로켓배송">
+  <div class="thumb"><img src="https://img5a.coupangcdn.com/image/retail/images/489027555375394-c847365d-ce52-429b-8d27-e734d1a55990.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🍳</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 19일 · 쇼츠 1번</span></div>
+    <h3 class="name">필립스 보풀제거기</h3>
+    <div class="price-row">
+      <span class="price">9,520원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/a/jBcVQfRm3g" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="tech" data-sub="charge" data-q="신지모루 오피디 25w gan 듀얼포트 pps 초고속 pd 충전기 신지모루 12월 20일 · 릴스 2번 가전디지털 가전·디지털 충전·전원 12월 20일 · 릴스 2번 쇼츠 추천 상품 8,980 로켓배송">
+  <div class="thumb"><img src="https://image14.coupangcdn.com/image/retail/images/11932041733418-2d422f73-d65a-4fd6-9346-67f88b350a6b.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🔌</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 20일 · 릴스 2번</span></div>
+    <h3 class="name">신지모루 오피디 25W GaN 듀얼포트 PPS 초고속 PD 충전기</h3>
+    <div class="price-row">
+      <span class="price">8,980원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/a/jBc0kZLly8" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="tech" data-sub="appliance" data-q="키친아트 솔리드 전기주전자 1.5l 키친아트 12월 20일 · 쇼츠 3번 가전디지털 가전·디지털 주방·생활가전 12월 20일 · 쇼츠 3번 쇼츠 추천 상품 9,900 로켓배송">
+  <div class="thumb"><img src="https://image1.coupangcdn.com/image/retail/images/879141756526888-61bbb606-8352-4a23-b2b0-2e4980984f62.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🍳</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 20일 · 쇼츠 3번</span></div>
+    <h3 class="name">키친아트 솔리드 전기주전자 1.5L</h3>
+    <div class="price-row">
+      <span class="price">9,900원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/a/jBc0oPQ0c0" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="tech" data-sub="mobile" data-q="로지텍 무선마우스 m170 (블랙) 로지텍 12월 21일 · 쇼츠 4번 가전디지털 가전·디지털 pc·모바일 12월 21일 · 쇼츠 4번 쇼츠 추천 상품 10,890 로켓배송">
+  <div class="thumb"><img src="https://image8.coupangcdn.com/image/retail/images/492991105074972-4a1d435b-b30b-4282-9d76-aaf033d90cb6.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">📱</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 21일 · 쇼츠 4번</span></div>
+    <h3 class="name">로지텍 무선마우스 M170 (블랙)</h3>
+    <div class="price-row">
+      <span class="price">10,890원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/a/jBc0r1Y0Z2" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="life" data-sub="kitchen" data-q="홈플래닛 스테인레스 디지털 백라이팅 주방저울 1kg 홈플래닛 12월 21일 · 쇼츠 5번 주방용품 생활·주방 주방용품 12월 21일 · 쇼츠 5번 쇼츠 추천 상품 6,590 로켓배송">
+  <div class="thumb"><img src="https://img3c.coupangcdn.com/image/retail/images/18729388757488-1b49d1fe-0678-4996-83e9-e9724f137255.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🍽️</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 21일 · 쇼츠 5번</span></div>
+    <h3 class="name">홈플래닛 스테인레스 디지털 백라이팅 주방저울 1kg</h3>
+    <div class="price-row">
+      <span class="price">6,590원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/a/jBc0vbObWS" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="life" data-sub="kitchen" data-q="글래드 프레스앤씰 매직랩 일반형 글래드 12월 21일 · 쇼츠 6번 주방용품 생활·주방 주방용품 12월 21일 · 쇼츠 6번 쇼츠 추천 상품 9,150 로켓배송">
+  <div class="thumb"><img src="https://image12.coupangcdn.com/image/retail/images/71969709286184-3bc1852a-5d76-4ffd-97c9-f48655c6828f.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🍽️</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 21일 · 쇼츠 6번</span></div>
+    <h3 class="name">글래드 프레스앤씰 매직랩 일반형</h3>
+    <div class="price-row">
+      <span class="price">9,150원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/a/jBc0ysh1YO" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="tech" data-sub="charge" data-q="에코파워탭 순동 고용량 16a 개별스위치 멀티탭 4구 csg-40415 + 안전커버 에코파워탭 12월 21일 · 쇼츠 7번 생활용품 가전·디지털 충전·전원 12월 21일 · 쇼츠 7번 쇼츠 추천 상품 14,200 로켓배송">
+  <div class="thumb"><img src="https://img5c.coupangcdn.com/image/retail/images/47737524173820-f9d32e92-15cb-4def-9df2-ab51c85ccd88.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🔌</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 21일 · 쇼츠 7번</span></div>
+    <h3 class="name">에코파워탭 순동 고용량 16A 개별스위치 멀티탭 4구 CSG-40415 + 안전커버</h3>
+    <div class="price-row">
+      <span class="price">14,200원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/a/jBc0BKnCvd" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="life" data-sub="hygiene" data-q="듀라셀 알카라인 aa 건전지 20개입 듀라셀 12월 22일 · 쇼츠 8번 생활용품 생활·주방 위생·잡화 12월 22일 · 쇼츠 8번 쇼츠 추천 상품 14,800 로켓배송">
+  <div class="thumb"><img src="https://img1a.coupangcdn.com/image/retail/images/943896774536058-084f28ad-2c21-4ee4-bcc0-e6912a06198e.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🧻</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 22일 · 쇼츠 8번</span></div>
+    <h3 class="name">듀라셀 알카라인 AA 건전지 20개입</h3>
+    <div class="price-row">
+      <span class="price">14,800원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/a/jBc0E0Xm5k" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="life" data-sub="clean" data-q="코멧 홈 이염방지 세탁시트 200매 코멧 12월 22일 · 쇼츠 9번 생활용품 생활·주방 세탁·청소 12월 22일 · 쇼츠 9번 쇼츠 추천 상품 8,990 로켓배송">
+  <div class="thumb"><img src="https://static.coupangcdn.com/image/retail/images/2455349644484977-9e29b192-13a7-4597-ae1e-3bf6507cc4cf.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🧺</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 22일 · 쇼츠 9번</span></div>
+    <h3 class="name">코멧 홈 이염방지 세탁시트 200매</h3>
+    <div class="price-row">
+      <span class="price">8,990원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/a/jBc0IvOUsC" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="tech" data-sub="ear" data-q="앤커 사운드코어 리버티 5 프로 enc 무선 블루투스 이어폰 d1203 미드나잇 블랙 앤커 12월 21일 · 가전·전자 1번 가전디지털 가전·디지털 이어폰·음향 12월 21일 · 가전·전자 1번 쇼츠 추천 상품 201,900 로켓배송">
+  <div class="thumb"><img src="https://ads-partners.coupang.com/image1/6kdr7vwC_3xoLQnV6nm4qZt6pqwKNji8bfFhshNg_JhrVmjBRKs4YJmh2xPHGjFapOkEHlzoLJ77OTvBzu1DGG36nXDxfLDv5Suks7xHlgKFsVjhplg-3e5nHHMoJDX123oe3KuFUmd7p_sFzv6s_hP2C9A3lv5yTc9J4MK3lQ2evKFK_4rTZMR7GxuiIzcTlleHh6Aisu3-oCPow3slpmpRethxcZliKRecmhwsP1wuBMlg7E7AzqGdwnW1mcTGG-SvRY3FY_E1TRCf-gFyHYxAThwOz53j9_cTrm9C3ghrrN4QYL6nCTFT6UUIMl4JzoqNElKjNXCzM8_uiaCTvKaq48VDuJFieDV0QaPLY6YrOn-myNYNdQw4rx6RF5T13NBlhsI6Yur-TlML4IHDluwgpZy-eIwHRuf51NWL-w5eLlTMdIR-NXbKFX-Yg9asRgxWrJdno9Uomc2FruLuxpAKB6YVudixoSw51uK9ceKVebKmDQWEM_ZF8z6WaCZo_-_35szBidJMIBBwNfngqNrpg3yH-P8xuaR-321QqD5jXQA=" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🎧</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 21일 · 가전·전자 1번</span></div>
+    <h3 class="name">앤커 사운드코어 리버티 5 프로 ENC 무선 블루투스 이어폰 D1203 미드나잇 블랙</h3>
+    <div class="price-row">
+      <span class="price">201,900원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/a/jEykpHaaMC" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="tech" data-sub="ear" data-q="앤커 사운드코어 에어로클립 2 무선 오픈형 블루투스 이어폰 d1105 앤커 12월 21일 · 가전·전자 2번 가전디지털 가전·디지털 이어폰·음향 12월 21일 · 가전·전자 2번 쇼츠 추천 상품 237,400 로켓배송">
+  <div class="thumb"><img src="https://ads-partners.coupang.com/image1/Dn80Y_jliVnFSfWPDqDFqhQ5KEqgp_S5KNUnHMWU6kAR39m4U758HZqoSU2xhhuqwro3WEGTUpQpwHhoCpj8_8z5T-71EoRsea8ryeEkKe9zEA1awWtvzLRoehERc0jjtwjdXDY7NmIDeWc0upgTF6qLcRoykT1tVDl4arg6qm8r4hTgUzUa0Ht4I8D5xcAlNdcH_-2-nHTrovDE_5Nw_KyfuFHSWkMZH7cVBzHo8vSDsFS_BAS9XaXHxRCXV58q-adZnkrwDv5p50qv5_hPS7ZwCP3KaSm7IjTHhrAafqf2i1cUgklXv-G-xzkk2CtWqS5fz58VxOce8MXvyHS0vxyVbL56eWWExmma_A0EClA3Sj7pG0Q2_Tae6PctsOHJvBcwfLzj0eEM5Z2HKbSmmYEFHLzZU1As5-dt-98R3bFLUnab8MGYOXoAaUSngyO1Yfc6sm6Y7QVwNSm7wanueCeEyuH1HsRun5q4CxFsh4OCwvuBvgzEktqCYYfmm25Ky_kVOrjGZCv17vvalYpD1wCwHjpXVJBOrVse_ljW5DUhRWQ=" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🎧</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 21일 · 가전·전자 2번</span></div>
+    <h3 class="name">앤커 사운드코어 에어로클립 2 무선 오픈형 블루투스 이어폰 D1105</h3>
+    <div class="price-row">
+      <span class="price">237,400원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9777002588&amp;itemId=29268383803&amp;vendorItemId=96185721539&amp;traceid=V0-153-f37048702917d637&amp;requestid=20261220001658550083811945&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=6" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="tech" data-sub="charge" data-q="샤오미 8세대 보조배터리 22.5w 10000mah c타입 + 스토리링크 세트 샤오미 12월 21일 · 가전·전자 3번 가전디지털 가전·디지털 충전·전원 12월 21일 · 가전·전자 3번 쇼츠 추천 상품 22,940 로켓배송">
+  <div class="thumb"><img src="https://ads-partners.coupang.com/image1/ZwcJIeJELSW0nhp0ZzNgVDr1KbkhZNGGlFGpIebXgiChqQ-SO7M3mEHU1W8FPF0XRTlf01I4i150A2qw82DlljVUeKe_No4pouvt4lCEIzJpieY1-17KndeusvyADipCLJD5xHdyr23a2-nqDf1qC4XqF3Zl0GLLhfyQGZ1nK9T7RhGH-t8buQJtra6RzFt2JYzBExkJo_-r37yfJoSv2LM6yQyZE-Ey25kLt1C2XFq0l6L75GHE-X24UvnRX9CB_14lgqMF_AzScxlhXbd3AAAsUMIRV1h2SbV-k-eJSvotvmTt5OBzox3KokY3513uyl4dJaMhw3xyFT7XRcn23_K7drV-GQ20yjAEl67GXFAqRp7Bl4RRpRg3lAo__QRpIWQj_7yaHNetzePhjSNlHx7kTQzw7jEv4bFM7FzjSEWRGWTp3grhJfXJ9Wio02lweUXHg9heFct6fhW_5Bmnm8iX8zKJGgVDNlIFvx73sU0jOS-c9mCCpURc_VYEkYsc7U2DCItyWOEpsrBl82LXrQep_Q==" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🔌</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 21일 · 가전·전자 3번</span></div>
+    <h3 class="name">샤오미 8세대 보조배터리 22.5W 10000mAh C타입 + 스토리링크 세트</h3>
+    <div class="price-row">
+      <span class="price">22,940원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=8239130296&amp;itemId=23712157290&amp;vendorItemId=90727541157&amp;traceid=V0-153-22cb62b21f9b3bbd&amp;requestid=20261221090420474108266213&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=9" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="tech" data-sub="ear" data-q="apple 2026 에어팟 5 액티브 노이즈 캔슬링 블루투스 이어폰 apple 12월 21일 · 가전·전자 4번 가전디지털 가전·디지털 이어폰·음향 12월 21일 · 가전·전자 4번 쇼츠 추천 상품 189,050 로켓배송">
+  <div class="thumb"><img src="https://img5c.coupangcdn.com/image/retail/images/2026/09/10/7/7/ce512298-9be6-447c-ab11-3cbcd8c346d2.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🎧</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 21일 · 가전·전자 4번</span></div>
+    <h3 class="name">Apple 2026 에어팟 5 액티브 노이즈 캔슬링 블루투스 이어폰</h3>
+    <div class="price-row">
+      <span class="price">189,050원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9729244277&amp;itemId=29114723176&amp;vendorItemId=96039310973&amp;traceid=V0-113-54f5c5f3513f8e8d&amp;pt=0&amp;slot=1" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="tech" data-sub="mobile" data-q="앱코 fhd 하이퍼뷰 120 ips hdr 27인치 모니터, hv-27f120(무결점), 68.58cm 앱코 12월 21일 · 가전·전자 5번 가전디지털 가전·디지털 pc·모바일 12월 21일 · 가전·전자 5번 쇼츠 추천 상품 125,000 로켓배송">
+  <div class="thumb"><img src="https://ads-partners.coupang.com/image1/-WhFZw7WOAq6tH0F-e6IRaV0c2aQ9xVWJ5WC_o6vAvwI806MLgnWPFwteCWXI3vpWbEnaq0Iensu3T8FolLb-DM-HijJBjCpjxzhQySZYJr2zvCqJro-9ljjPNLSexjNb2P7NKBeJiaCWdoojJCEbHgk1pLKaAZG-ci3OpyZAz5b1-Hsbjy4DSvxLAdFk7m6DO676WZJW5SIWLTxiSWCKb1CIhk1ve4JS9yRLX2cEuORkfo9m_fE63Vv-LdaQ33LbTFcQe_gZur5SZZ2UuhUg_bmeho7URkMf0dEkXR6YvOayoYW6xyw2dZm5LBZDHKTf4EIZoctANg6np-1GohOg9C9z52UDGNmJEGErcSoTuYH7GRVX-JcvMAMk2WABD4h482p2QYkiEN3MmV57LQ10PHk-1ARq4xQThTn2ALGDAADIe9zuhjZXmv37Kg1yWLFY5BZW2TSOjpOs7Fo4Y-EtpMGth89lF_IWS8QrMHFBeLCm62Lb1Ee4jOiLkXg4zB5Hs_kASK022lm9Pvf2LVUiJTWLx9xiWCMJSoLq-UwZgMUp9qc0Cop6koIUf-VQ7rmHOXK" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">📱</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 21일 · 가전·전자 5번</span></div>
+    <h3 class="name">앱코 FHD 하이퍼뷰 120 IPS HDR 27인치 모니터, HV-27F120(무결점), 68.58cm</h3>
+    <div class="price-row">
+      <span class="price">125,000원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9328589526&amp;itemId=27655138421&amp;vendorItemId=95556599694&amp;traceid=V0-153-9a5fbdba1c5daa0f&amp;requestid=20261221090433167030745278&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=4" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="tech" data-sub="mobile" data-q="로지텍 g102ic 2세대 lightsync 게이밍 유선마우스 로지텍 12월 21일 · 가전·전자 6번 가전디지털 가전·디지털 pc·모바일 12월 21일 · 가전·전자 6번 쇼츠 추천 상품 23,100 로켓배송">
+  <div class="thumb"><img src="https://image13.coupangcdn.com/image/1025_amir_coupang_oct_80k/243b/566c5e1c6edc04f8a07a96374c7d03275399cb239fbdc3201a3677c73562.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">📱</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 21일 · 가전·전자 6번</span></div>
+    <h3 class="name">로지텍 G102IC 2세대 LIGHTSYNC 게이밍 유선마우스</h3>
+    <div class="price-row">
+      <span class="price">23,100원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=6011227725&amp;itemId=19848126302&amp;vendorItemId=70778258892&amp;traceid=V0-113-38d0e1f44bf0cf88&amp;pt=0&amp;slot=3" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="tech" data-sub="appliance" data-q="쿠쿠 전자레인지 다이얼식 20l 쿠쿠 12월 21일 · 가전·전자 7번 가전디지털 가전·디지털 주방·생활가전 12월 21일 · 가전·전자 7번 쇼츠 추천 상품 61,180 로켓배송">
+  <div class="thumb"><img src="https://img3a.coupangcdn.com/image/retail/images/1739905866850695-52c0e620-29f6-47c8-9f08-66f8f62b67e7.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🍳</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 21일 · 가전·전자 7번</span></div>
+    <h3 class="name">쿠쿠 전자레인지 다이얼식 20L</h3>
+    <div class="price-row">
+      <span class="price">61,180원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=6784715012&amp;itemId=15967393537&amp;vendorItemId=5493101444&amp;traceid=V0-113-70e181a43b411328&amp;pt=0&amp;slot=7" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="tech" data-sub="appliance" data-q="브리타 정수기 필터 막스트라 프로 퓨어 퍼포먼스 3p 브리타 12월 21일 · 가전·전자 8번 가전디지털 가전·디지털 주방·생활가전 12월 21일 · 가전·전자 8번 쇼츠 추천 상품 21,530 로켓배송">
+  <div class="thumb"><img src="https://img1c.coupangcdn.com/image/retail/images/9591836727990-8c6324b4-4e94-4942-a4ea-e2374e1a1289.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🍳</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 21일 · 가전·전자 8번</span></div>
+    <h3 class="name">브리타 정수기 필터 막스트라 프로 퓨어 퍼포먼스 3p</h3>
+    <div class="price-row">
+      <span class="price">21,530원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9682171979&amp;itemId=23756832465&amp;vendorItemId=90781295338&amp;traceid=V0-113-cf60c26154a52b84&amp;pt=0&amp;slot=5" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="tech" data-sub="appliance" data-q="유닉스 세라믹 판고데기 유닉스 12월 21일 · 가전·전자 9번 가전디지털 가전·디지털 주방·생활가전 12월 21일 · 가전·전자 9번 쇼츠 추천 상품 22,410 로켓배송">
+  <div class="thumb"><img src="https://image7.coupangcdn.com/image/retail/images/3119329271198321-48837eec-1d55-42ff-b5b1-58bf6a3ac38a.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🍳</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 21일 · 가전·전자 9번</span></div>
+    <h3 class="name">유닉스 세라믹 판고데기</h3>
+    <div class="price-row">
+      <span class="price">22,410원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=8729115745&amp;itemId=25361584612&amp;vendorItemId=3089081003&amp;traceid=V0-113-c054456fc302c5b1&amp;pt=0&amp;slot=14" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="tech" data-sub="charge" data-q="맥스틸 25w gan 2포트 pd pps 초고속 충전기 c타입 usb 멀티 어댑터 맥스틸 12월 21일 · 가전·전자 10번 가전디지털 가전·디지털 충전·전원 12월 21일 · 가전·전자 10번 쇼츠 추천 상품 4,900 로켓배송">
+  <div class="thumb"><img src="https://image4.coupangcdn.com/image/retail/images/2026/05/06/10/3/925c3cb7-84e7-4669-afe7-f28456cf98bf.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🔌</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 21일 · 가전·전자 10번</span></div>
+    <h3 class="name">맥스틸 25W GaN 2포트 PD PPS 초고속 충전기 C타입 USB 멀티 어댑터</h3>
+    <div class="price-row">
+      <span class="price">4,900원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9506325370&amp;itemId=28325572495&amp;vendorItemId=95375952128&amp;traceid=V0-113-cb89503691f99db1&amp;pt=0&amp;slot=4" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="tech" data-sub="season" data-q="쿠쿠 아이편한 스텐 초음파 가습기 큐브 4l, 노블 화이트, ch-ls401fw 쿠쿠 12월 21일 · 겨울 계절가전 1번 가전디지털 가전·디지털 계절가전 12월 21일 · 겨울 계절가전 1번 쇼츠 추천 상품 118,000 로켓배송">
+  <div class="thumb noimg"><span class="ph" aria-hidden="true">❄️</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 21일 · 겨울 계절가전 1번</span></div>
+    <h3 class="name">쿠쿠 아이편한 스텐 초음파 가습기 큐브 4L, 노블 화이트, CH-LS401FW</h3>
+    <div class="price-row">
+      <span class="price">118,000원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9239378817&amp;itemId=27319571357&amp;traceid=V0-183-cd1b095e4f371890" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="tech" data-sub="season" data-q="미로 세척이지 클래식 uv살균 초음파식 가습기 miro-mh3000 4.5l 미로 12월 21일 · 겨울 계절가전 2번 가전디지털 가전·디지털 계절가전 12월 21일 · 겨울 계절가전 2번 쇼츠 추천 상품 99,900 무료배송">
+  <div class="thumb noimg"><span class="ph" aria-hidden="true">❄️</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 21일 · 겨울 계절가전 2번</span></div>
+    <h3 class="name">미로 세척이지 클래식 UV살균 초음파식 가습기 miro-MH3000 4.5L</h3>
+    <div class="price-row">
+      <span class="price">99,900원</span>
+      <span class="badge free">무료배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9744203696&amp;itemId=29168572611&amp;traceid=V0-183-c980c311a43e4348" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="tech" data-sub="season" data-q="샤오미 가습기2 라이트 4l, mjjsq06dy, 화이트 샤오미 12월 21일 · 겨울 계절가전 3번 가전디지털 가전·디지털 계절가전 12월 21일 · 겨울 계절가전 3번 쇼츠 추천 상품 47,500 로켓배송">
+  <div class="thumb noimg"><span class="ph" aria-hidden="true">❄️</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 21일 · 겨울 계절가전 3번</span></div>
+    <h3 class="name">샤오미 가습기2 라이트 4L, MJJSQ06DY, 화이트</h3>
+    <div class="price-row">
+      <span class="price">47,500원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=8616414329&amp;itemId=24995266564&amp;traceid=V0-183-d4110fadc31cc174" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" data-top="tech" data-sub="season" data-q="홈플래닛 컴팩트 저소음 제습기, t8 홈플래닛 12월 21일 · 겨울 계절가전 4번 가전디지털 가전·디지털 계절가전 12월 21일 · 겨울 계절가전 4번 쇼츠 추천 상품 32,740 로켓배송">
+  <div class="thumb noimg"><span class="ph" aria-hidden="true">❄️</span></div>
+  <div class="body">
+    <div class="chips"><span class="set-label">12월 21일 · 겨울 계절가전 4번</span></div>
+    <h3 class="name">홈플래닛 컴팩트 저소음 제습기, T8</h3>
+    <div class="price-row">
+      <span class="price">32,740원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=8790288336&amp;itemId=25584209748&amp;traceid=V0-183-dcea16430264ff18" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+        </ul>
+        <p class="empty-msg" id="empty" hidden>검색·선택한 조건에 맞는 상품이 없습니다.</p>
+      </section>
+    </main>
+    <footer>
+      <p class="disclosure" role="note">이 페이지의 링크는 쿠팡 파트너스 활동의 일부로, 구매 시 수수료를 받을 수 있습니다.</p>
+      <p class="foot-note">가격·배송 정보는 2026년 12월 25일 기준이며 달라질 수 있습니다. · 데일리 샵 랩</p>
+    </footer>
+  </div>
+  <script id="subDefs" type="application/json">{"tech": [["ear", "이어폰·음향"], ["charge", "충전·전원"], ["season", "계절가전"], ["appliance", "주방·생활가전"], ["mobile", "PC·모바일"]], "life": [["clean", "세탁·청소"], ["hygiene", "위생·잡화"], ["kitchen", "주방용품"], ["baby", "유아·반려"], ["home", "홈·인테리어"]], "food": [["fresh", "신선·냉장"], ["meal", "간편식·반찬"], ["snack", "음료·간식"]], "beauty": [["hair", "헤어"], ["cleanse", "클렌징"], ["skin", "스킨·바디"]]}</script>
+  <script>
+(function(){
+  var tops=[].slice.call(document.querySelectorAll('#topTabs .tab'));
+  var subBar=document.getElementById('subTabs');
+  var cards=[].slice.call(document.querySelectorAll('.card'));
+  var hero=document.getElementById('hero');
+  var empty=document.getElementById('empty');
+  var count=document.getElementById('count');
+  var input=document.getElementById('q');
+  var defs={};
+  try{defs=JSON.parse(document.getElementById('subDefs').textContent||'{}');}catch(e){}
+  var state={top:'all',sub:'all'};
+  function apply(){
+    var q=(input&&input.value?input.value:'').trim().toLowerCase();
+    var vis=0;
+    for(var i=0;i<cards.length;i++){
+      var c=cards[i];
+      var ok=(state.top==='all'||c.getAttribute('data-top')===state.top)
+          &&(state.sub==='all'||c.getAttribute('data-sub')===state.sub)
+          &&(!q||(c.getAttribute('data-q')||'').indexOf(q)!==-1);
+      if(ok){c.removeAttribute('hidden');vis++;}else{c.setAttribute('hidden','');}
+    }
+    if(hero){
+      var hv=hero.querySelectorAll('.card:not([hidden])').length;
+      if(hv===0){hero.setAttribute('hidden','');}else{hero.removeAttribute('hidden');}
+    }
+    if(count)count.textContent='총 '+vis+'개';
+    if(empty){if(vis===0){empty.removeAttribute('hidden');}else{empty.setAttribute('hidden','');}}
+  }
+  function renderSubs(){
+    while(subBar.firstChild)subBar.removeChild(subBar.firstChild);
+    if(state.top==='all'){subBar.setAttribute('hidden','');return;}
+    var list=[['all','전체']].concat(defs[state.top]||[]);
+    list.forEach(function(p){
+      var b=document.createElement('button');
+      b.type='button';b.className='tab';b.textContent=p[1];
+      b.setAttribute('data-sub',p[0]);
+      b.setAttribute('aria-pressed',state.sub===p[0]?'true':'false');
+      b.addEventListener('click',function(){state.sub=p[0];renderSubs();apply();});
+      subBar.appendChild(b);
+    });
+    subBar.removeAttribute('hidden');
+  }
+  tops.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      state.top=btn.getAttribute('data-top');state.sub='all';
+      tops.forEach(function(b){b.setAttribute('aria-pressed',b===btn?'true':'false');});
+      renderSubs();apply();
+    });
+  });
+  if(input)input.addEventListener('input',apply);
+  [].slice.call(document.querySelectorAll('.thumb img')).forEach(function(img){
+    function fail(){var t=img.parentNode;if(!t)return;t.classList.add('imgerr');img.style.display='none';}
+    if(img.complete&&img.naturalWidth===0){fail();}
+    img.addEventListener('error',fail);
+  });
+  renderSubs();apply();
+})();
+</script>
 </body>
 </html>
