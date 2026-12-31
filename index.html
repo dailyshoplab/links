@@ -83,6 +83,9 @@ footer .disclosure{margin-bottom:8px;}
   .hero-cards .card:first-child .name{font-size:14.5px;}
   .hero-cards .card:first-child .price{font-size:17px;}
 }
+.code-chip{display:inline-flex;align-items:center;font-size:13px;font-weight:900;letter-spacing:.02em;padding:3px 10px;border-radius:999px;background:var(--accent);color:var(--accent-text);white-space:nowrap;box-shadow:0 1px 2px rgba(16,24,40,.18);}
+.card[data-code]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),var(--shadow);scroll-margin-top:150px;}
+.card.code-hit{outline:3px solid var(--accent);outline-offset:2px;}
   </style>
 </head>
 <body>
@@ -98,7 +101,7 @@ footer .disclosure{margin-bottom:8px;}
     <div class="filter" id="filter">
       <div class="search-box">
         <span class="search-ico" aria-hidden="true">🔍</span>
-        <input type="search" id="q" placeholder="상품명·브랜드·카테고리·세트 검색 (예: 에어팟, 가습기, 12월 25일)" autocomplete="off" aria-label="상품 검색">
+        <input type="search" id="q" placeholder="상품명·브랜드·카테고리·세트·번호 검색 (예: 에어팟, 12월 25일, D01)" autocomplete="off" aria-label="상품 검색">
       </div>
       <nav class="tabs" id="topTabs" aria-label="상위 카테고리">
       <button type="button" class="tab" data-top="all" aria-pressed="true">전체</button>
@@ -109,7 +112,7 @@ footer .disclosure{margin-bottom:8px;}
       </nav>
       <nav class="tabs sub" id="subTabs" aria-label="세부 카테고리" hidden></nav>
     </div>
-    <p class="find-tip" role="note">🔍 예전 영상 상품은 위 검색창이나 브라우저 찾기(Ctrl+F / 모바일 '페이지에서 찾기')에 '12월 21일'처럼 날짜나 상품명을 입력해 보세요!</p>
+    <p class="find-tip" role="note">🔍 영상 속 번호(D01, D02)나 날짜('12월 21일'), 상품명을 위 검색창에 입력해 보세요!</p>
   <section class="hero weekly" id="weekly-top-living" aria-labelledby="weekly-top-livingTitle">
     <div class="hero-head">
       <span class="hero-tag">🏆 주간 클릭 TOP</span>
@@ -225,7 +228,7 @@ footer .disclosure{margin-bottom:8px;}
       <section class="list-sec" aria-labelledby="listTitle">
         <div class="list-head">
           <h2 id="listTitle">전체 상품</h2>
-          <span class="count" id="count">총 159개</span>
+          <span class="count" id="count">총 161개</span>
         </div>
         <ul class="cards" id="cards">
 <li class="card" data-top="food" data-sub="fresh" data-q="[로켓프레시] 차돌양지 샤브샤브 (냉동) 차돌양지 로켓프레시 로켓프레시 식품 신선·냉장 12월 31일 · 점심 세트 식품·주방 14,900 로켓배송">
@@ -2052,6 +2055,30 @@ footer .disclosure{margin-bottom:8px;}
     <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;pageKey=9160663334&amp;itemId=26982565096&amp;vendorItemId=94424544314&amp;traceid=V0-153-04a4a462aa1a6c17&amp;clickBeacon=3dd53fc0-0233-11f2-a462-16dda1f4a014%7E3&amp;requestid=20261228052230504082561761&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=4&amp;subId=dslabth04" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
   </div>
 </li>
+<li class="card" id="D01" data-code="D01" data-top="life" data-sub="hygiene" data-q="펑크린 배수구세정제 2l×2개 펑크린 1월 1일 · 번호 d01 생활용품 생활·주방 위생·잡화 1월 1일 · 번호 d01 쇼츠 추천 상품 8,660 로켓배송 d01 번호 d01">
+  <div class="thumb"><img src="https://image2.coupangcdn.com/image/retail/images/4899781956948-eb1904e3-2513-433e-a8e5-4450d866c453.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🧻</span></div>
+  <div class="body">
+    <div class="chips"><span class="code-chip" aria-label="번호 D01">D01</span><span class="set-label">1월 1일 · 번호 D01</span></div>
+    <h3 class="name">펑크린 배수구세정제 2L×2개</h3>
+    <div class="price-row">
+      <span class="price">8,660원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;subid=dslabth04&amp;pageKey=8544711287&amp;traceid=V0-183-ded827f95b33909a" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
+<li class="card" id="D02" data-code="D02" data-top="life" data-sub="hygiene" data-q="크리넥스 빨아쓰는 위생행주 블루 72매×6개 크리넥스 1월 1일 · 번호 d02 생활용품 생활·주방 위생·잡화 1월 1일 · 번호 d02 쇼츠 추천 상품 12,100 로켓배송 d02 번호 d02">
+  <div class="thumb"><img src="https://static.coupangcdn.com/image/retail/images/1849934217763229-e5e0a768-b484-400d-b79d-3c2dfc07ed12.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ph" aria-hidden="true">🧻</span></div>
+  <div class="body">
+    <div class="chips"><span class="code-chip" aria-label="번호 D02">D02</span><span class="set-label">1월 1일 · 번호 D02</span></div>
+    <h3 class="name">크리넥스 빨아쓰는 위생행주 블루 72매×6개</h3>
+    <div class="price-row">
+      <span class="price">12,100원</span>
+      <span class="badge">로켓배송</span>
+    </div>
+    <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF4861719&amp;subid=dslabth04&amp;pageKey=6885129342&amp;traceid=V0-183-a5b9a7f77822d981" target="_blank" rel="nofollow noopener noreferrer">쿠팡에서 보기</a>
+  </div>
+</li>
         </ul>
         <p class="empty-msg" id="empty" hidden>검색·선택한 조건에 맞는 상품이 없습니다.</p>
       </section>
@@ -2079,9 +2106,11 @@ footer .disclosure{margin-bottom:8px;}
     var vis=0;
     for(var i=0;i<cards.length;i++){
       var c=cards[i];
+      var qc=q.replace(/[#\s]/g,'');
       var ok=(state.top==='all'||c.getAttribute('data-top')===state.top)
           &&(state.sub==='all'||c.getAttribute('data-sub')===state.sub)
-          &&(!q||(c.getAttribute('data-q')||'').indexOf(q)!==-1);
+          &&(!q||(c.getAttribute('data-q')||'').indexOf(q)!==-1
+                 ||(qc&&(c.getAttribute('data-code')||'').toLowerCase()===qc));
       if(ok){c.removeAttribute('hidden');vis++;}else{c.setAttribute('hidden','');}
     }
     if(hero){
@@ -2122,7 +2151,23 @@ footer .disclosure{margin-bottom:8px;}
     if(img.complete&&img.naturalWidth===0){fail();}
     img.addEventListener('error',fail);
   });
-  renderSubs();apply();
+  function openHash(){
+    var t=String(location.hash||'').replace('#','').trim().toUpperCase();
+    if(!/^[A-Z]\d{2,4}$/.test(t))return false;
+    var el=document.getElementById(t);
+    if(!el||!el.classList.contains('card'))return false;
+    state.top='all';state.sub='all';
+    tops.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-top')==='all'?'true':'false');});
+    renderSubs();
+    if(input)input.value=t;
+    apply();
+    el.scrollIntoView({block:'start'});
+    el.classList.add('code-hit');
+    setTimeout(function(){el.classList.remove('code-hit');},2600);
+    return true;
+  }
+  renderSubs();apply();openHash();
+  window.addEventListener('hashchange',openHash);
 })();
 </script>
 </body>
